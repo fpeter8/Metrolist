@@ -1,3 +1,8 @@
+> [!NOTE]
+> **Personal fork.** This `fork` branch of fpeter8/Metrolist is [MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist) [`v14.1.0`](https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.1.0) plus the commits below, one line each in stack order. Each commit's message has the full detail; [`FORK.md`](FORK.md) explains the branch model.
+>
+> - `fork-ledger`: add `FORK.md` and this list, documenting the branch model and the rebase procedure.
+
 <div style="display: flex; gap: 1rem;">
   <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" height="200" />
   <div>

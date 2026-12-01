@@ -1,0 +1,58 @@
+# Fork ledger
+
+This branch (`fork`) is a patch stack on top of an upstream release tag of
+[MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist). It is never proposed upstream.
+The base and the list of patches are in the note at the top of `README.md`.
+
+## Branches
+
+| Branch | Base | Purpose |
+|---|---|---|
+| `main` | `upstream/main` | Mirror of upstream. Never commit to it. |
+| `fix/…`, `feat/…` | `upstream/main` | One upstream PR each; follow `AGENTS.md`. |
+| `fork` | release tag | This stack: one commit per patch, listed in `README.md` in stack order. |
+
+## Kinds of patch
+
+- **upstream** – PR to upstream; cherry-picked here while pending, dropped once the base contains it.
+- **private** – exists only here; commit scope `fork`, e.g. `feat(fork): …`.
+- **partial** – a toggleable public part (upstream PR, cherry-picked here) followed by a separate
+  private commit holding the opinionated delta (defaults, toggles forced on). Keep the delta small.
+
+Every commit carries a `Fork-Patch: <slug>` trailer, plus `Upstream-PR: MetrolistGroup/Metrolist#<n>`
+when one exists. Keep one commit per patch with `fixup!` commits and `git rebase -i --autosquash`.
+
+Every commit also adds or updates its own line in the `README.md` note, in the same commit:
+`` - `<slug>`: <one-line summary> ``, with `` ([#<n>](https://github.com/MetrolistGroup/Metrolist/pull/<n>), pending upstream) ``
+after the slug while an upstream PR is open. The one line is the summary; the commit message carries the
+full detail: what changed, why it lives here, what it touches.
+
+## Rebasing onto a new base
+
+```bash
+git fetch upstream --tags
+git tag fork-pre-<new-tag> fork                       # rollback point
+git rebase -i --onto <new-tag> <current-base> fork    # drop patches upstream merged
+git range-diff <current-base>..fork-pre-<new-tag> <new-tag>..fork
+git push --force-with-lease origin fork
+```
+
+Then update the base tag and link in the `README.md` note, and the status of each line. `rerere` is enabled locally, so
+repeated conflict resolutions are replayed.
+
+Never push upstream's `v*.*.*` tags to `origin`: they trigger `release.yml` on the fork. Pushing
+`origin/main` triggers `ci.yml` and `nightly.yml` there; pushing `fork` triggers neither.
+
+## Patch notes
+
+Only for a patch that needs more than its commit message across rebases: known conflicts and how to
+resolve them, or decisions about upstream changes.
+
+### Entry template
+
+```markdown
+### <slug>
+
+- **Rebase notes:** <known conflicts and how to resolve them>
+- **Decisions:** <base tag>: <what was decided about an upstream change, and why>
+```

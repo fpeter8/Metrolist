@@ -2,57 +2,20 @@
 
 Metrolist is a YouTube Music client for Android, desktop and iOS.
 
-## One task per PR
+## Git on this fork
 
-- Keep each PR to one task or issue. Include all affected callers and platforms needed to complete it.
-- Include necessary strings and documentation, and tests only where [Tests](#tests) allows them. Leave unrelated features, refactors, formatting, dependency updates and opportunistic fixes out.
-- Agree on separate changes for independent goals before implementing them. Ask about unclear behavior; do not invent requirements.
+This is the `fork` branch of `fpeter8/Metrolist`: a private patch stack on an upstream release tag, never proposed upstream. `FORK.md` is its ledger and rebase procedure. Upstream work happens on branches from `upstream/main` under upstream's own `AGENTS.md`.
+
+- `fork` is the trunk: commit to it directly, with no PRs or review branches. Every commit builds.
+- One patch, one commit. Amend a patch with `fixup!` commits and `git rebase -i --autosquash`; rewriting `fork` history is normal.
+- Push `fork` only with `--force-with-lease`. Never push to `origin/main`, and never push upstream's `v*.*.*` tags.
+- Commit or push only when the user asks in that message. Otherwise report the working tree and offer the commit.
 - Check `git status` first. Preserve existing work; never stage, revert or format unrelated files.
-- Do not commit, push, open a PR, merge or rewrite history without explicit human approval. Do not change `appVersion` unless release work is explicitly authorized.
-
-- Do **not** commit, push, merge, or rewrite git history unless a human explicitly asks
-- Never force push to `main`. On other branches, use `--force-with-lease` when an authorized history rewrite requires a force push.
-- Prefer a PR over a direct push to the target branch, including when write permissions allow direct pushes. Permission to write is not permission to bypass review.
-- Do **not** bump app version
-- Build before requesting review; ask humans when requirements are unclear
-- Match existing code style; comment only non-obvious logic
+- Agree on separate changes for independent goals before implementing them. Ask about unclear behavior; do not invent requirements.
+- Do **not** change `appVersion`.
+- Run the relevant [checks](docs/checks.md) before committing.
+- Match existing code style; comment only non-obvious logic.
 - Do **not** use hardcoded English (`"en"`) or country (`"US"`) defaults. Always derive locale from system locale, user settings, or resource directories. Never silently fall back to English.
-
-## Rejected features
-
-Do not propose or implement these additions:
-
-- Liquid Glass UI.
-- Other streaming services as music-playback backends.
-- Google Play Store publication or distribution support.
-- Comment sections.
-- YouTube Shorts.
-- Music alarms.
-- New-music notifications.
-- Multiple queues.
-- Listen Together profile pictures taken directly from local storage without uploading them.
-- Tizen TV support.
-- A web/browser client.
-- Audio visualizers.
-- Custom app icons.
-
-- Keep each PR focused on one problem or feature and inspect the complete diff against the remote base before publication.
-- Before starting and before publishing, check the canonical issue and related PRs, including cross-repository references, for assignments and existing efforts. Do not take over assigned work or duplicate an existing implementation; report unclear overlap with links.
-- Preserve attribution, provenance, license notices and unrelated changes. Do not alter another contributor's work or issue assignments without authorization.
-
-Explain this policy and ask for a maintainer decision before coding a rejected feature. Do not delete existing functionality. Playlist imports, artwork and scrobbling are separate from streaming backends.
-
-- When a PR fixes an issue, always reference it in the PR body with `fixes: #<issue>` or `resolves: #<issue>`. When an issue is associated with the PR but is not resolved by it, use `related to: #<issue>`.
-- Only when pushing without a PR, put the issue reference in the commit message instead, using the same keywords. When there is a PR, keep the reference in the PR body.
-- Keep the PR body to a few lines of plain prose, without lists. Answer only what was solved and why, plus any required issue reference. Omit emphatic claims, filler, boilerplate, generic claims, and unnecessary commentary.
-- Keep both PR bodies and commit messages clean, factual, and accurate to the actual changes. Never invent work performed, test results, or issue resolutions.
-- Never merge a draft PR. Before merging any PR, confirm it is marked ready for review and its author is not still working on it.
-- When a commit fixes an issue, reference it with `fixes:`. Use `related to:` for partial fixes and diagnostics.
-
-## Writing to maintainers
-
-- Before opening an issue or PR, check it against [Rejected features](#rejected-features) and search open and closed issues and PRs for the same problem. Do not file duplicates or rejected features.
-- Apply [unslop](skills/unslop/SKILL.md) to every issue, PR body, comment and commit message you write, then cut it to the facts a maintainer needs.
 
 ## Code quality constraints
 
@@ -123,17 +86,17 @@ If a change breaks an existing test that falls outside the list, delete that tes
 ## Verify and report
 
 - Follow [Tests](#tests). Do not add or maintain coded UI tests.
-- Build affected code and run relevant [checks](docs/checks.md) before review. Fix failures you introduce; report unrelated blockers without expanding scope.
-- After pushing, check the PR's CI jobs. A failing job is a real result: fix it, or report the job, failing step and log excerpt. Do not describe a failing or unfinished job as passing, absent or irrelevant, even when the failure comes from the base branch.
+- Build affected code and run relevant [checks](docs/checks.md) before committing. Fix failures you introduce; report unrelated blockers without expanding scope.
+- Only the Linux desktop and Android builds matter on this fork: run their checks and skip building, testing and reviewing Windows, macOS and iOS. Leave those platforms' code and docs in place, but when removing a platform-specific part makes the task at hand simpler, remove it instead of adapting it.
 - Format changed Kotlin with `ktlint --format`. Documentation-only edits need link checks and `git diff --check`, not an app rebuild.
 - Live YouTube tests are opt-in and never run in CI. Ask for device or emulator testing when backend checks are insufficient.
 - Review the final diff for unrelated changes, debug code and secrets. Report actual changes, commands, results and unverified behavior. Never invent verification.
 
-## PRs and commits
+## Commits
 
-- Use Conventional Commits for commits and PR titles, such as `fix(player): preserve queue position`. Name new branches `<type>/<short-kebab-case-description>`.
-- Keep PR bodies to a few factual sentences without lists. Describe the actual change; omit filler and invented claims.
+- Use Conventional Commits, such as `fix(player): preserve queue position`; private patches use the `fork` scope.
+- End every commit with a `Fork-Patch: <slug>` trailer, plus `Upstream-PR: MetrolistGroup/Metrolist#<n>` when one exists.
+- Every commit adds or updates its one-line summary in the note at the top of `README.md`, as `FORK.md` describes. The commit message carries the full detail: what changed, why it lives on this branch, what it touches.
+- Keep commit messages factual and accurate to the change. Never invent work performed or test results.
 - Every PR body must contain a visible `AI usage:` line naming all AI models used to author or modify its code or documentation, including follow-up edits. Include model versions when known; tool names such as Codex or Cursor alone are insufficient. Do not guess model identities. If no AI authored any changes, write `AI usage: No AI was used.`
 - Do not approve or merge a PR with a missing or incomplete AI disclosure; ask the author to add it to the PR body. The PR disclosure workflow comments on missing declarations; reviewers must still check that the declared models are specific and accurate.
-- Reference a fixed issue in the PR body with `fixes: #<issue>` or `resolves: #<issue>`. Use `related to: #<issue>` when it is not resolved.
-- Keep issue references in the PR body, not the commit message. Only when pushing without a PR, put the reference in the commit message using the same keywords.

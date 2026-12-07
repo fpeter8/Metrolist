@@ -31,11 +31,16 @@ full detail: what changed, why it lives here, what it touches.
 
 ```bash
 git fetch upstream --tags
+git diff <current-base> <new-tag> -- AGENTS.md           # see below before going on
 git tag fork-pre-<new-tag> fork                       # rollback point
 git rebase -i --onto <new-tag> <current-base> fork    # drop patches upstream merged
 git range-diff <current-base>..fork-pre-<new-tag> <new-tag>..fork
 git push --force-with-lease origin fork
 ```
+
+When the `AGENTS.md` diff is not empty, show the user each new or changed upstream rule and ask
+whether `fork`'s `AGENTS.md` adopts it, adapts it or drops it — before rebasing, never by resolving
+the conflict alone. Record the answer in the `fork-agents` entry.
 
 Then update the base tag and link in the `README.md` note, and the status of each line. `rerere` is enabled locally, so
 repeated conflict resolutions are replayed.
@@ -47,6 +52,12 @@ Never push upstream's `v*.*.*` tags to `origin`: they trigger `release.yml` on t
 
 Only for a patch that needs more than its commit message across rebases: known conflicts and how to
 resolve them, or decisions about upstream changes.
+
+### fork-agents
+
+- **Rebase notes:** conflicts whenever upstream edits `AGENTS.md`. Before rebasing, show the user each new or changed upstream rule and ask whether `fork`'s `AGENTS.md` adopts, adapts or drops it (see the rebase procedure), then record the answer below.
+- **Decisions:**
+  - `v14.1.0`: `## Tests`, its pointer in "Verify and report" and the PR-scoping test line were already covered; the two `AI usage:` PR-body rules were adopted as written, appended to "Commits".
 
 ### Entry template
 

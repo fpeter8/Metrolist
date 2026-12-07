@@ -4,9 +4,13 @@ Choose your platform: [Android](android.md), [iOS and iPadOS](ios.md), [Windows]
 
 ## Get the package
 
-Use [Metrolist releases](https://github.com/MetrolistGroup/Metrolist/releases) for downloads. The table describes workflow outputs, not a guarantee that every package is published.
+This fork publishes no packages, and upstream's release packages do not contain its patches. Build the package for your platform from this branch: see [Build and run](../development.md#build-and-run) and, for desktop installers and archives, [native packages](../desktop.md#native-packages).
 
-The [release workflow](../../.github/workflows/release.yml) defines these packages. `VERSION` below means the version in the download's filename.
+For an installable Android APK, run `./gradlew :androidApp:assembleRelease` with `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` set for a keystore of your own, for example one made with `keytool -genkeypair`. Without all four the release APK is unsigned and Android refuses to install it. The APK is written under `androidApp/build/outputs/apk/release/`. The debug build, `com.metrolist.music.debug`, is signed with the local debug key instead.
+
+For Windows x64, run `metro-wv2-helper/build_helper.bat`, then `./gradlew :desktopApp:assembleWindowsRelease -Pmetrolist.debug=false` on Windows. It writes the portable `dist/Metrolist-Desktop-Windows.zip`. No local build produces the Windows installer: the release workflow builds it from a separate repository and binds it to upstream's release.
+
+Upstream's [release workflow](../../.github/workflows/release.yml) publishes its packages under the names below; local builds write other filenames. `VERSION` below means the version in the filename.
 
 | Platform | Release asset |
 | --- | --- |
@@ -17,45 +21,14 @@ The [release workflow](../../.github/workflows/release.yml) defines these packag
 | macOS | `metrolist-desktop-macos-arm64-VERSION.dmg`, `metrolist-desktop-macos-x64-VERSION.dmg` |
 | Linux | `metrolist-desktop-linux-x64-VERSION.AppImage`, `metrolist-desktop-linux-arm64-VERSION.AppImage` |
 
-The workflows do not publish MSI, DEB, RPM or Flatpak files. DEB/RPM Gradle targets and a local Flatpak build exist, but they are not release downloads; the Flatpak comes from [flatpark](linux.md#flatpak). See the [desktop reference](../desktop.md#native-packages) for local packaging.
-
-## Verify a download
-
-Download `SHA256SUMS` from the same release. Calculate the package's SHA-256 digest before opening it. Enter the full path when prompted.
-
-On Linux:
-
-```sh
-printf 'Downloaded file path: '
-read -r package
-sha256sum -- "$package"
-```
-
-On macOS:
-
-```sh
-printf 'Downloaded file path: '
-read -r package
-shasum -a 256 -- "$package"
-```
-
-On Windows, use PowerShell:
-
-```powershell
-$package = Read-Host 'Downloaded file path'
-Get-FileHash -Algorithm SHA256 -LiteralPath $package
-```
-
-Compare all 64 hexadecimal characters with the matching entry in the checksum file. Letter case does not matter.
-
-A mismatch means you should download the file again. Do not install a mismatched file. If the publisher supplies no checksum, you cannot perform this comparison. A checksum confirms that the file matches the publisher's copy; it is not a code-signing certificate.
-
-For Android or iOS, you can verify the APK or IPA on a computer before transferring it unchanged to the device. After installation, check the version in Metrolist's settings, open a song and confirm audible playback. Platform guides add checks for login and signing.
+The workflows do not produce MSI, DEB, RPM or Flatpak files. DEB/RPM Gradle targets and a local Flatpak build exist; see the [desktop reference](../desktop.md#native-packages).
 
 ## Before updating or uninstalling
+
+The in-app update checks on Android, desktop and iOS follow upstream's releases. Those packages do not contain this fork's patches, so update by building again from this branch and installing that build.
 
 Export a backup from Metrolist's settings and keep it outside the installation directory or mobile app storage. Keep downloaded music separately if you need it. Do not assume a backup includes every downloaded audio file.
 
 Use the same platform, architecture and installation method for updates. Avoid downgrading a database created by a newer version; see [downgrade safety](../crash-recovery.md). Uninstalling a mobile app deletes its local data. Removing a desktop application can leave settings, credentials, caches and downloaded music behind.
 
-If installation or startup still fails, include the package filename, app version, OS version, CPU architecture and exact error in a report to the [issue tracker](https://github.com/MetrolistGroup/Metrolist/issues). For desktop failures, collect the [application log](../desktop.md#logs-and-profiling). Remove account details and tokens before sharing logs.
+When reporting an installation or startup failure, include the package filename, app version, OS version, CPU architecture and exact error. For desktop failures, collect the [application log](../desktop.md#logs-and-profiling). Remove account details and tokens before sharing logs.

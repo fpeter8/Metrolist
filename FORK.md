@@ -59,6 +59,11 @@ resolve them, or decisions about upstream changes.
 - **Decisions:**
   - `v14.1.0`: `## Tests`, its pointer in "Verify and report" and the PR-scoping test line were already covered; the two `AI usage:` PR-body rules were adopted as written, appended to "Commits".
 
+### fork-docs
+
+- **Rebase notes:** conflicts whenever upstream edits the removed README sections or `docs/install/`. Keep this fork's version: no upstream download, store, package-manager, sponsor or community links, no political messaging; carry over upstream's other changes (features list, platform requirements, install steps), and point new download channels to [Get the package](docs/install/README.md#get-the-package) instead.
+- **Decisions:** v14.1.0: `docs/changelog.md`, `docs/distribution.md`, `docs/releasing.md`, `packaging/`, `SECURITY.md` and the fastlane metadata stay as upstream wrote them: they are history and maintainer docs, and security reports go upstream.
+
 ### Entry template
 
 ```markdown

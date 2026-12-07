@@ -6,7 +6,7 @@
 
 Choose x64 for `uname -m` output `x86_64`, or ARM64 for `aarch64`. Build the matching package as described in [Get the package](README.md#get-the-package).
 
-Use X11 or XWayland. Login needs GTK3/WebKitGTK 4.1. Saved credentials need Secret Service, libsecret, `secret-tool` and `dbus-send`. Audio needs ALSA integration with your audio server. See [Linux setup](../desktop.md#linux-login) and [audio setup](../desktop.md#linux-audio-setup). Startup rejects Omarchy when `os-release` identifies it or its `omarchy-version` tool exists in a standard install path or under `OMARCHY_PATH`. Configuration directories, pacman repository entries and environment paths without the tool do not trigger rejection.
+Use X11 or XWayland. Login needs GTK3/WebKitGTK 4.1. Saved credentials need Secret Service, libsecret, `secret-tool` and `dbus-send`. Audio needs ALSA integration with your audio server. See [Linux setup](../desktop.md#linux-login) and [audio setup](../desktop.md#linux-audio-setup).
 
 ## Install and verify
 

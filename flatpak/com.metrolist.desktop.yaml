@@ -59,7 +59,7 @@ modules:
       # Committed tree and submodules only; ignored local leftovers stay out of the build.
       - type: git
         path: ..
-        branch: main
+        branch: fork
       - type: file
         path: com.metrolist.desktop.desktop
       - type: file

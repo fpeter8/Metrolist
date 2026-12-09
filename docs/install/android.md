@@ -2,7 +2,14 @@
 
 ## Requirements and download
 
-Use Android 7 or later, API 24. Build a signed release APK as described in [Get the package](README.md#get-the-package). The release app ID is `com.metrolist.music`; debug uses `com.metrolist.music.debug`. An APK signed with your own key cannot update an installed upstream APK, which carries upstream's key: export a backup, uninstall the upstream app, install your build, then restore the backup.
+Use Android 7 or later, API 24. Build a signed release APK as described in [Get the package](README.md#get-the-package). This fork's release app ID is `com.metrolist.music.fork` and debug uses `com.metrolist.music.fork.debug`, so both install next to upstream's `com.metrolist.music` and keep separate data. To carry a library over, export a backup in the upstream app and restore it in this one.
+
+### Next to upstream's app
+
+Both apps keep upstream's links, so with both installed:
+
+- `https://metrolist.cc` links, Listen Together invites included, always open upstream's app: only upstream's app is verified for that domain.
+- `metrolist://` links and the Discord sign-in callback `metrolist-auth://discord/callback` match both apps, and Android lists both as "Metrolist". Pick this fork in the chooser. If the Discord callback goes to upstream's app, the sign-in started in this one is lost; sign in again and pick this fork.
 
 ## Install and verify
 

@@ -6,10 +6,12 @@ import com.android.build.api.instrumentation.ClassData
 import com.android.build.api.instrumentation.FramesComputationMode
 import com.android.build.api.instrumentation.InstrumentationParameters
 import com.android.build.api.instrumentation.InstrumentationScope
+import com.android.build.api.variant.ResValue
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.Property
+import org.gradle.api.provider.SetProperty
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
@@ -44,6 +46,10 @@ abstract class GenerateAndroidStringsTask : DefaultTask() {
     @get:OutputDirectory
     abstract val outputDirectory: DirectoryProperty
 
+    /** String names the build defines itself with resValue, so the shared catalogs need not hold them. */
+    @get:Input
+    abstract val buildGeneratedStrings: SetProperty<String>
+
     @TaskAction
     fun generate() {
         val kotlinReference = Regex("""(?<![\w.])R\.(string|plurals)\.(\w+)""")
@@ -55,6 +61,7 @@ abstract class GenerateAndroidStringsTask : DefaultTask() {
                 required += "${match.groupValues[1]}/${match.groupValues[2]}"
             }
         }
+        required -= buildGeneratedStrings.get().map { "string/$it" }.toSet()
         val builder =
             DocumentBuilderFactory
                 .newInstance()
@@ -111,6 +118,9 @@ abstract class GenerateAndroidStringsTask : DefaultTask() {
         logger.lifecycle("Generated Android catalog: ${required.size} keys in ${catalogs.size} resource directories")
     }
 }
+
+// Static shortcuts in res/xml take no manifest placeholders; this string names each variant's own package.
+val shortcutTargetPackageString = "shortcut_target_package"
 
 abstract class VerifyComposeResourcesTask : DefaultTask() {
     @get:InputDirectory
@@ -261,7 +271,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.metrolist.music"
+        // A separate ID installs this fork next to upstream's app.
+        applicationId = "com.metrolist.music.fork"
         minSdk = 24
         targetSdk = 37
         versionCode = 156
@@ -339,6 +350,7 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        resValues = true
     }
 
     sourceSets {
@@ -396,6 +408,7 @@ android {
 
 val generateAndroidStrings =
     tasks.register<GenerateAndroidStringsTask>("generateAndroidStrings") {
+        buildGeneratedStrings.add(shortcutTargetPackageString)
         catalogDirectory.set(rootProject.layout.projectDirectory.dir("shared/src/commonMain/composeResources"))
         sources.from(
             fileTree("src") {
@@ -416,6 +429,10 @@ androidComponents {
         variant.sources.res?.addGeneratedSourceDirectory(generateAndroidStrings, GenerateAndroidStringsTask::outputDirectory)
         variant.instrumentation.transformClassesWith(NavDisplayZIndexFallback::class.java, InstrumentationScope.ALL) {}
         variant.instrumentation.setAsmFramesComputationMode(FramesComputationMode.COMPUTE_FRAMES_FOR_INSTRUMENTED_METHODS)
+        variant.resValues.put(
+            variant.makeResValueKey("string", shortcutTargetPackageString),
+            variant.applicationId.map { ResValue(it, null) },
+        )
     }
 }
 

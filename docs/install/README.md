@@ -6,7 +6,7 @@ Choose your platform: [Android](android.md), [iOS and iPadOS](ios.md), [Windows]
 
 This fork publishes no packages, and upstream's release packages do not contain its patches. Build the package for your platform from this branch: see [Build and run](../development.md#build-and-run) and, for desktop installers and archives, [native packages](../desktop.md#native-packages).
 
-For an installable Android APK, run `./gradlew :androidApp:assembleRelease` with `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` set for a keystore of your own, for example one made with `keytool -genkeypair`. Without all four the release APK is unsigned and Android refuses to install it. The APK is written under `androidApp/build/outputs/apk/release/`. The debug build, `com.metrolist.music.debug`, is signed with the local debug key instead.
+For an installable Android APK, run `./gradlew :androidApp:assembleRelease` with `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` set for a keystore of your own, for example one made with `keytool -genkeypair`. Without all four the release APK is unsigned and Android refuses to install it. The APK is written under `androidApp/build/outputs/apk/release/`. The debug build, `com.metrolist.music.fork.debug`, is signed with the local debug key instead.
 
 For Windows x64, run `metro-wv2-helper/build_helper.bat`, then `./gradlew :desktopApp:assembleWindowsRelease -Pmetrolist.debug=false` on Windows. It writes the portable `dist/Metrolist-Desktop-Windows.zip`. No local build produces the Windows installer: the release workflow builds it from a separate repository and binds it to upstream's release.
 

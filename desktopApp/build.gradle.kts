@@ -687,6 +687,10 @@ tasks.withType<AbstractJLinkTask>().configureEach {
     }
 }
 
+// Fork: Linux desktop identity distinct from upstream's; Kotlin code uses DesktopAppIdentity.
+val forkDesktopId by extra("Metrolist-Fork")
+val forkDirectoryName by extra("metrolist-fork")
+
 compose.desktop {
     application {
         buildTypes.release.proguard {
@@ -769,8 +773,8 @@ compose.desktop {
                 "-XX:ErrorFile=${
                     when (platform) {
                         "linux" -> "\$METROLIST_JVM_ERROR_FILE"
-                        "win" -> "\$USERPROFILE/.local/state/metrolist/logs/hs_err_pid%p.log"
-                        else -> "\$HOME/.local/state/metrolist/logs/hs_err_pid%p.log"
+                        "win" -> "\$USERPROFILE/.local/state/$forkDirectoryName/logs/hs_err_pid%p.log"
+                        else -> "\$HOME/.local/state/$forkDirectoryName/logs/hs_err_pid%p.log"
                     }
                 }",
             ) + desktopMemoryJvmArgs

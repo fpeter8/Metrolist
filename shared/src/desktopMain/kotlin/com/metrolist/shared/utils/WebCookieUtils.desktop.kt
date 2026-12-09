@@ -36,7 +36,7 @@ actual suspend fun clearWebCookies() {
                         ?.let(::File)
                         ?.takeIf(File::isAbsolute)
                 val baseDirectory = xdgDataHome ?: File(userHome, ".local/share")
-                val appDirectory = File(baseDirectory, "Metrolist")
+                val appDirectory = File(baseDirectory, DesktopAppIdentity.DESKTOP_ID)
                 listOf(File(appDirectory, "WebView")) to appDirectory
             }
         }

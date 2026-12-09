@@ -178,6 +178,7 @@ import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.menu.CsvColumnMappingDialog
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.XdgUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
@@ -651,7 +652,10 @@ fun BackupRestoreSettingsScreen(colorScheme: ColorScheme) {
                                                     file.inputStream().use { input ->
                                                         database.importForeignBackup(
                                                             input,
-                                                            File(XdgUtils.getXdgCacheHome(), "metrolist/foreign-import"),
+                                                            File(
+                                                                XdgUtils.getXdgCacheHome(),
+                                                                "${DesktopAppIdentity.DIRECTORY_NAME}/foreign-import",
+                                                            ),
                                                             JdbcSQLiteDriver(),
                                                         )
                                                     }

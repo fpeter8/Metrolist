@@ -1,8 +1,8 @@
-app-id: com.metrolist.desktop
+app-id: com.metrolist.desktop.fork
 runtime: org.gnome.Platform
 runtime-version: "51"
 sdk: org.gnome.Sdk
-command: com.metrolist.desktop
+command: com.metrolist.desktop.fork
 
 build-options:
   env:
@@ -19,7 +19,7 @@ finish-args:
   - --filesystem=xdg-run/pipewire-0
   - --device=dri
   - --talk-name=org.freedesktop.secrets
-  - --own-name=org.mpris.MediaPlayer2.metrolist
+  - --own-name=org.mpris.MediaPlayer2.metrolist_fork
   - --talk-name=org.kde.StatusNotifierWatcher
   - --own-name=org.kde.StatusNotifierItem-2-1
   - --talk-name=com.canonical.Unity
@@ -61,19 +61,19 @@ modules:
         path: ..
         branch: fork
       - type: file
-        path: com.metrolist.desktop.desktop
+        path: com.metrolist.desktop.fork.desktop
       - type: file
-        path: com.metrolist.desktop.metainfo.xml
+        path: com.metrolist.desktop.fork.metainfo.xml
       - type: file
-        path: com.metrolist.desktop.png
+        path: com.metrolist.desktop.fork.png
       - type: file
-        path: com.metrolist.desktop.svg
+        path: com.metrolist.desktop.fork.svg
     build-commands:
       - ./gradlew clean :desktopApp:verifyReleaseDistributableJars --no-daemon --no-build-cache --no-configuration-cache
       - mkdir -p /app
       - cp -r desktopApp/build/compose/binaries/main-release/app/Metrolist/* /app/
       - |
-        cat > /app/bin/com.metrolist.desktop <<'LAUNCHER'
+        cat > /app/bin/com.metrolist.desktop.fork <<'LAUNCHER'
         #!/bin/sh
         export SKIKO_WAYLAND="${SKIKO_WAYLAND:-1}"
         if [ -n "${WAYLAND_DISPLAY:-}" ] || [ -S "${XDG_RUNTIME_DIR:-}/wayland-0" ]; then has_wayland=1; else has_wayland=0; fi
@@ -94,15 +94,15 @@ modules:
         DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
         exec "$DIR/Metrolist" "$@"
         LAUNCHER
-      - chmod +x /app/bin/com.metrolist.desktop
+      - chmod +x /app/bin/com.metrolist.desktop.fork
       - mkdir -p /app/share/metainfo
       - |
         APP_VERSION="$(grep '^appVersion=' gradle.properties | cut -d= -f2)"
         BUILD_DATE="$(date +%Y-%m-%d)"
         sed -e "s/@VERSION@/$APP_VERSION/" -e "s/@DATE@/$BUILD_DATE/" \
-          com.metrolist.desktop.metainfo.xml > /app/share/metainfo/com.metrolist.desktop.metainfo.xml
-      - install -Dm644 com.metrolist.desktop.desktop /app/share/applications/com.metrolist.desktop.desktop
-      - install -Dm644 com.metrolist.desktop.png /app/share/icons/hicolor/512x512/apps/com.metrolist.desktop.png
-      - install -Dm644 com.metrolist.desktop.svg /app/share/icons/hicolor/scalable/apps/com.metrolist.desktop.svg
+          com.metrolist.desktop.fork.metainfo.xml > /app/share/metainfo/com.metrolist.desktop.fork.metainfo.xml
+      - install -Dm644 com.metrolist.desktop.fork.desktop /app/share/applications/com.metrolist.desktop.fork.desktop
+      - install -Dm644 com.metrolist.desktop.fork.png /app/share/icons/hicolor/512x512/apps/com.metrolist.desktop.fork.png
+      - install -Dm644 com.metrolist.desktop.fork.svg /app/share/icons/hicolor/scalable/apps/com.metrolist.desktop.fork.svg
     cleanup:
       - /jdk

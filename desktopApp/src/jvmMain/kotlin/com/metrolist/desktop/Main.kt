@@ -242,6 +242,7 @@ import com.metrolist.shared.ui.utils.LocalMouseScrollFactors
 import com.metrolist.shared.ui.utils.desktopMouseScrollFactors
 import com.metrolist.shared.ui.utils.softwareRendering
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.OsUtil
 import com.metrolist.shared.utils.PortableMode
 import com.metrolist.shared.utils.XdgUtils
@@ -786,7 +787,7 @@ private fun startupRuntimeAvailable(): Boolean {
 
 private fun configureLinuxWindowIdentity() {
     if (!OsUtil.isLinux) return
-    System.setProperty("awt.app.id", "Metrolist")
+    System.setProperty("awt.app.id", DesktopAppIdentity.DESKTOP_ID)
     if (WaylandScale.isNativeWaylandActive()) return
     runCatching {
         // XToolkit's constructor names the X11 class after the creating thread, so create it here and then rename it.
@@ -794,7 +795,7 @@ private fun configureLinuxWindowIdentity() {
         if (toolkit.javaClass.name != "sun.awt.X11.XToolkit") return@runCatching
         toolkit.javaClass.getDeclaredField("awtAppClassName").apply {
             isAccessible = true
-            set(null, "Metrolist")
+            set(null, DesktopAppIdentity.DESKTOP_ID)
         }
     }
 }
@@ -1019,7 +1020,7 @@ private fun runDesktopApp(args: Array<String>) {
         DesktopUrlHandler.handleUrl(url)
     }
     if (!settings.desktopOnboardingInitialized) {
-        settings.desktopOnboardingComplete = File(XdgUtils.getXdgDataHome(), "metrolist/metrolist.db").isFile
+        settings.desktopOnboardingComplete = File(XdgUtils.getXdgDataHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/metrolist.db").isFile
         settings.desktopOnboardingInitialized = true
     }
     if (isCrashReportingAvailable()) {

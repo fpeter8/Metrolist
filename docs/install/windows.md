@@ -6,7 +6,7 @@ Use Windows 10 or later on x64. Build the portable ZIP as described in [Get the 
 
 ## Install and verify
 
-1. Extract the complete portable ZIP to a writable directory. To keep settings, the library and caches in a `.metrolist` folder beside `Metrolist.exe`, create an empty `portable.txt` next to it now, before the first launch. See [portable mode](../desktop.md#portable-mode).
+1. Extract the complete portable ZIP to a writable directory. To keep settings, the library and caches in a `.metrolist-fork` folder beside `Metrolist.exe`, create an empty `portable.txt` next to it now, before the first launch. See [portable mode](../desktop.md#portable-mode).
 2. Launch Metrolist and check playback and login.
 3. Restart and confirm that saved credentials return.
 
@@ -14,7 +14,7 @@ Keep the extracted runtime and helper files with the executable. A portable ZIP 
 
 ## Update and uninstall
 
-Back up first. This fork's builds have no update page; build a new ZIP instead. Portable installations replace their extracted directory after quitting. In portable mode, copy `portable.txt` and the `.metrolist` folder into the new directory before launching it; otherwise the new copy uses the user profile instead. See [desktop updates](../desktop.md#updates-and-restore).
+Back up first. This fork's builds have no update page; build a new ZIP instead. Portable installations replace their extracted directory after quitting. In portable mode, copy `portable.txt` and the `.metrolist-fork` folder into the new directory before launching it; otherwise the new copy uses the user profile instead. See [desktop updates](../desktop.md#updates-and-restore).
 
 Uninstall a registered copy through Windows Settings, Apps. For portable copies, delete the extracted directory and shortcuts. Profile data and music outside it can remain. Sign out first if removing saved credentials.
 

@@ -26,6 +26,7 @@ import com.metrolist.shared.generated.resources.crash_updates_action
 import com.metrolist.shared.generated.resources.crash_updates_checking
 import com.metrolist.shared.generated.resources.crash_updates_error
 import com.metrolist.shared.generated.resources.crash_updates_no_updates
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.XdgUtils
 import com.metrolist.shared.utils.openUrl
 import kotlinx.coroutines.CoroutineScope
@@ -57,7 +58,7 @@ import kotlin.system.exitProcess
 
 object DesktopCrashRecovery {
     const val ARGUMENT = "--crash-report"
-    val store get() = FileCrashStore(File(XdgUtils.getXdgDataHome(), "metrolist/crashes"))
+    val store get() = FileCrashStore(File(XdgUtils.getXdgDataHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/crashes"))
 
     private val shareScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 

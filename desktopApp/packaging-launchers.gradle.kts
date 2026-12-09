@@ -4,6 +4,8 @@ import java.io.File
 import java.nio.file.Files
 
 val appVersion = providers.gradleProperty("appVersion").get()
+val forkDesktopId: String by extra
+val forkDirectoryName: String by extra
 
 tasks.register("createAppImageLocal") {
     group = "distribution"
@@ -14,8 +16,8 @@ tasks.register("createAppImageLocal") {
     val toolsDir = rootProject.file("tools")
     val appImageTool = rootProject.file("tools/appimagetool.AppImage")
     val packageAppDir = file("${layout.buildDirectory.get()}/compose/binaries/main-release/app/Metrolist")
-    val appDir = file("${layout.buildDirectory.get()}/appimage/Metrolist.AppDir")
-    val outFile = rootProject.file("dist/Metrolist.AppImage")
+    val appDir = file("${layout.buildDirectory.get()}/appimage/$forkDesktopId.AppDir")
+    val outFile = rootProject.file("dist/$forkDesktopId.AppImage")
 
     doFirst {
         toolsDir.mkdirs()
@@ -39,7 +41,7 @@ tasks.register("createAppImageLocal") {
             .forEach { source -> File(appDir, source.relativeTo(packageAppDir).path).setExecutable(true, false) }
 
         // Compose desktop files can omit the AudioVideo category.
-        val desktopFile = file("${appDir.absolutePath}/Metrolist.desktop")
+        val desktopFile = file("${appDir.absolutePath}/$forkDesktopId.desktop")
         desktopFile.parentFile.mkdirs()
         desktopFile.writeText(
             """
@@ -47,8 +49,8 @@ tasks.register("createAppImageLocal") {
 Type=Application
 Name=Metrolist
 Exec=Metrolist %u
-Icon=Metrolist
-StartupWMClass=Metrolist
+Icon=$forkDesktopId
+StartupWMClass=$forkDesktopId
 Comment=Metrolist music client
 Categories=AudioVideo;Player;
 Terminal=false
@@ -60,7 +62,7 @@ MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;
         rootProject.file("scripts/linux-appimage-apprun.sh").copyTo(appRunFile, overwrite = true)
         appRunFile.setExecutable(true, false)
 
-        val appIconFile = file("${appDir.absolutePath}/Metrolist.png")
+        val appIconFile = file("${appDir.absolutePath}/$forkDesktopId.png")
         val sourceIcon = file("src/desktopMain/resources/logo.png")
         if (!sourceIcon.exists()) {
             throw GradleException("Missing AppImage icon source at ${sourceIcon.absolutePath}")
@@ -251,14 +253,14 @@ fi
 
 # Keep archives outside read-only installations, including AppImage mounts and Flatpak's /app.
 case "$XDG_CACHE_HOME" in
-    /*) METROLIST_CDS_CACHE="$XDG_CACHE_HOME/metrolist" ;;
-    *) METROLIST_CDS_CACHE="$HOME/.cache/metrolist" ;;
+    /*) METROLIST_CDS_CACHE="$XDG_CACHE_HOME/$$forkDirectoryName" ;;
+    *) METROLIST_CDS_CACHE="$HOME/.cache/$$forkDirectoryName" ;;
 esac
 export METROLIST_CDS_CACHE
 
 case "$XDG_STATE_HOME" in
-    /*) METROLIST_LOG_DIR="$XDG_STATE_HOME/metrolist/logs" ;;
-    *) METROLIST_LOG_DIR="$HOME/.local/state/metrolist/logs" ;;
+    /*) METROLIST_LOG_DIR="$XDG_STATE_HOME/$$forkDirectoryName/logs" ;;
+    *) METROLIST_LOG_DIR="$HOME/.local/state/$$forkDirectoryName/logs" ;;
 esac
 METROLIST_JVM_ERROR_FILE="$(printf '%s' "$METROLIST_LOG_DIR" | sed 's/%/%%/g')/hs_err_pid%p.log"
 export METROLIST_JVM_ERROR_FILE

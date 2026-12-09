@@ -6,6 +6,9 @@ export APPDIR
 export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-4}"
 export MALLOC_MMAP_THRESHOLD_="${MALLOC_MMAP_THRESHOLD_:-131072}"
 
+# Fork: this build's desktop id, distinct from upstream's Metrolist.desktop.
+desktop_id=Metrolist-Fork
+
 install_desktop_entry() {
     # AppImage managers (such as Gear Lever) signal that integration is already handled.
     [ -z "${DESKTOPINTEGRATION:-}" ] || return 0
@@ -19,7 +22,7 @@ install_desktop_entry() {
     old_ifs="$IFS"
     IFS=:
     for directory in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do
-        if [ -f "$directory/applications/Metrolist.desktop" ]; then
+        if [ -f "$directory/applications/$desktop_id.desktop" ]; then
             IFS="$old_ifs"
             return 0
         fi
@@ -30,18 +33,18 @@ install_desktop_entry() {
         *'
 '*|*"$cr"*) return 1 ;;
     esac
-    target="$data_home/applications/Metrolist.desktop"
+    target="$data_home/applications/$desktop_id.desktop"
     # Leave entries the user or another tool created alone.
-    if [ -f "$target" ] && ! grep -qx 'X-Metrolist-AppImage=true' "$target"; then
+    if [ -f "$target" ] && ! grep -qx "X-$desktop_id-AppImage=true" "$target"; then
         return 0
     fi
-    icon="$data_home/icons/hicolor/512x512/apps/Metrolist.png"
+    icon="$data_home/icons/hicolor/512x512/apps/$desktop_id.png"
     mkdir -p "$data_home/applications" "$(dirname "$icon")" || return 1
-    cp "$APPDIR/Metrolist.png" "$icon" || return 1
+    cp "$APPDIR/$desktop_id.png" "$icon" || return 1
     # Desktop entries unescape strings before parsing quoted Exec arguments.
     launcher="$(printf '%s' "$APPIMAGE" | sed -e 's/\\/\\\\\\\\/g' -e 's/["`$]/\\\\&/g' -e 's/%/%%/g')"
     icon="$(printf '%s' "$icon" | sed 's/\\/\\\\/g')"
-    entry="$(mktemp "$data_home/applications/.Metrolist.XXXXXX")" || return 1
+    entry="$(mktemp "$data_home/applications/.$desktop_id.XXXXXX")" || return 1
     if ! {
         while IFS= read -r line || [ -n "$line" ]; do
             case "$line" in
@@ -49,8 +52,8 @@ install_desktop_entry() {
                 Icon=*) printf 'Icon=%s\n' "$icon" ;;
                 *) printf '%s\n' "$line" ;;
             esac
-        done < "$APPDIR/Metrolist.desktop" > "$entry" &&
-            printf '%s\n' 'X-Metrolist-AppImage=true' >> "$entry"
+        done < "$APPDIR/$desktop_id.desktop" > "$entry" &&
+            printf 'X-%s-AppImage=true\n' "$desktop_id" >> "$entry"
     } || ! chmod 644 "$entry" || ! mv -f "$entry" "$target"; then
         rm -f "$entry"
         return 1

@@ -10,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.utils.XdgUtils
 import kotlinx.coroutines.Dispatchers
@@ -35,7 +36,7 @@ internal object MatugenColors {
         private set
 
     /** Loads the palette and reloads it whenever Matugen rewrites the file, until cancelled. */
-    suspend fun watch(file: File = File(XdgUtils.getXdgConfigHome(), "metrolist/matugen.properties")) =
+    suspend fun watch(file: File = File(XdgUtils.getXdgConfigHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/matugen.properties")) =
         withContext(Dispatchers.IO) {
             val directory = file.parentFile.apply { mkdirs() }
             try {

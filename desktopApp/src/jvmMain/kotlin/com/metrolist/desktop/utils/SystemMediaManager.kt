@@ -11,6 +11,7 @@ import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.app_name
 import com.metrolist.shared.settings.displayName
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.parseYouTubeUrl
 import dev.nucleusframework.media.control.MediaControlEvent
 import dev.nucleusframework.media.control.MediaControlService
@@ -48,7 +49,7 @@ object SystemMediaManager {
                         mutex.withLock {
                             if (!MediaControlService.isAvailable()) return@withLock false
                             MediaControlService.configure(
-                                dbusName = "org.mpris.MediaPlayer2.metrolist",
+                                dbusName = DesktopAppIdentity.MPRIS_BUS_NAME,
                                 displayName = getString(Res.string.app_name),
                             )
                             MediaControlService.attach { event ->

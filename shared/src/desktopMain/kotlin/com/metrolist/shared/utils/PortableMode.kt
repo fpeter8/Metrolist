@@ -10,7 +10,7 @@ import java.nio.file.Path
 import java.security.MessageDigest
 
 object PortableMode {
-    /** `.metrolist` beside the launcher when `portable.txt` sits there at startup, otherwise null. */
+    /** `.metrolist-fork` beside the launcher when `portable.txt` sits there at startup, otherwise null. */
     val directory: File? by lazy {
         portableDirectory(
             appImage = System.getenv("APPIMAGE"),
@@ -37,7 +37,7 @@ object PortableMode {
         val file = File(path)
         if (!file.isAbsolute) return path
         val names = runCatching { file.toPath() }.getOrNull()?.map(Path::toString) ?: return path
-        // Only paths laid out like a copy's own storage belong to this copy; other directories, even ones named .metrolist, stay as chosen.
+        // Only paths laid out like a copy's own storage belong to this copy; other directories, even ones named .metrolist-fork, stay as chosen.
         val index = names.indices.lastOrNull { it + 1 < names.size && names[it] == root.name && names[it + 1] in homes } ?: return path
         return names.drop(index + 1).fold(root) { parent, name -> File(parent, name) }.path
     }
@@ -54,5 +54,5 @@ private fun portableDirectory(
     // macOS launchers live inside Metrolist.app/Contents/MacOS, so the bundle is the app.
     val bundle = generateSequence(app) { it.parentFile }.firstOrNull { it.extension == "app" } ?: app
     val directory = bundle.parentFile ?: return null
-    return File(directory, ".metrolist").takeIf { File(directory, "portable.txt").isFile }
+    return File(directory, DesktopAppIdentity.PORTABLE_DIRECTORY_NAME).takeIf { File(directory, "portable.txt").isFile }
 }

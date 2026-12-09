@@ -8,6 +8,7 @@
 > - `fork-flatpak-branch`: build the local Flatpak from the `fork` branch instead of the upstream mirror `main`.
 > - `fork-no-upstream-services`: turn off the in-app updater and upstream's Sentry crash reporting on Android and desktop.
 > - `fork-android-app-id`: use the Android app ID `com.metrolist.music.fork` so this build installs next to upstream's app.
+> - `fork-desktop-identity`: give the Linux desktop build its own data directories (`metrolist-fork`), desktop entry and window class (`Metrolist-Fork`), keyring entry, MPRIS name and Flatpak ID (`com.metrolist.desktop.fork`), and stop importing upstream's legacy data, so it installs and runs next to upstream's.
 
 <div style="display: flex; gap: 1rem;">
   <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" height="200" />

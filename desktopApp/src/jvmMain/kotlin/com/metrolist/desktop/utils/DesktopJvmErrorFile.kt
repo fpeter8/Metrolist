@@ -1,5 +1,6 @@
 package com.metrolist.desktop.utils
 
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.XdgUtils
 import java.io.File
 import java.lang.management.ManagementFactory
@@ -8,7 +9,7 @@ import kotlin.system.exitProcess
 internal fun configureDesktopJvmErrorFile() {
     if (System.getProperty("jpackage.app-path").isNullOrBlank() && System.getenv("APPIMAGE").isNullOrBlank()) return
     runCatching {
-        val directory = File(XdgUtils.getXdgStateHome(), "metrolist/logs")
+        val directory = File(XdgUtils.getXdgStateHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/logs")
         check(directory.isDirectory || directory.mkdirs()) { "Cannot create JVM crash log directory: $directory" }
         val pattern = jvmErrorFilePattern(directory)
         val configured = ManagementFactory.getRuntimeMXBean().inputArguments.lastOrNull { it.startsWith("-XX:ErrorFile=") }

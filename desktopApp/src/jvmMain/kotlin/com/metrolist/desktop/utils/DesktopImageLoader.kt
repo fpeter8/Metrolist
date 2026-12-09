@@ -16,6 +16,7 @@ import com.metrolist.shared.network.sharedOkHttpClient
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.storage.ResizableImageDiskCache
 import com.metrolist.shared.utils.ArtworkSizingInterceptor
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.PortableMode
 import com.metrolist.shared.utils.XdgUtils
 import com.metrolist.shared.utils.evictArtworkCache
@@ -30,7 +31,10 @@ object DesktopImageLoader {
     @Synchronized
     fun create(context: PlatformContext): ImageLoader {
         imageLoader?.let { return it }
-        val cacheDir = File(XdgUtils.getXdgCacheHome(), "metrolist/image_cache").also { check(it.mkdirs() || it.isDirectory) }
+        val cacheDir =
+            File(XdgUtils.getXdgCacheHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/image_cache").also {
+                check(it.mkdirs() || it.isDirectory)
+            }
 
         return build(context, cacheDir).also { imageLoader = it }
     }

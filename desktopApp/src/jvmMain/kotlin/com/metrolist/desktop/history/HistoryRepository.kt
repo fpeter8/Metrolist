@@ -25,6 +25,7 @@ import com.metrolist.shared.model.HistorySortMode
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.XdgUtils
 import kotlinx.coroutines.runBlocking
 import org.koin.core.context.GlobalContext
@@ -193,8 +194,9 @@ data class ArtistStat(
 )
 
 object HistoryRepository {
-    private val oldFile get() = File(System.getProperty("user.home"), ".metrolist/history.db")
-    private val xdgFile get() = File(XdgUtils.getXdgDataHome(), "metrolist/history.db")
+    // Fork: ~/.metrolist/history.db belongs to upstream's install, so it is neither imported nor modified.
+    private val oldFile get() = xdgFile
+    private val xdgFile get() = File(XdgUtils.getXdgDataHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/history.db")
     private val database get() = GlobalContext.get().get<MusicDatabase>()
     private var initialized = false
 

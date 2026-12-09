@@ -2,6 +2,7 @@ package com.metrolist.desktop.auth
 
 import com.metrolist.desktop.utils.AppLogger
 import com.metrolist.desktop.utils.registerWindowsUriHandler
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.OsUtil
 import com.metrolist.shared.utils.XdgUtils
 import com.sun.jna.platform.win32.Advapi32Util
@@ -38,7 +39,7 @@ internal fun registerDesktopDiscordCallback(displayName: String): Boolean =
                 if (!System.getenv("FLATPAK_ID").isNullOrBlank()) return@runCatching true
                 val query = listOf("xdg-mime", "query", "default", DISCORD_MIME_TYPE)
                 // Flatpak cannot restore its host association after another install replaces it.
-                if (runRegistrationCommand(query)?.trim() == "com.metrolist.desktop.desktop") return@runCatching false
+                if (runRegistrationCommand(query)?.trim() == "${DesktopAppIdentity.APP_ID}.desktop") return@runCatching false
                 val executable =
                     linuxDiscordLauncher(
                         appImage = System.getenv("APPIMAGE"),
@@ -123,5 +124,5 @@ private fun runRegistrationCommand(command: List<String>): String? {
     return if (process.exitValue() == 0) process.inputStream.bufferedReader().use { it.readText() } else null
 }
 
-private const val DISCORD_DESKTOP_FILE = "com.metrolist.desktop.discord-auth.desktop"
+private const val DISCORD_DESKTOP_FILE = "${DesktopAppIdentity.APP_ID}.discord-auth.desktop"
 private const val DISCORD_MIME_TYPE = "x-scheme-handler/metrolist-auth"

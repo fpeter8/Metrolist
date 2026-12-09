@@ -131,6 +131,7 @@ import com.metrolist.shared.ui.screens.PlaylistContent
 import com.metrolist.shared.ui.screens.playlistContentText
 import com.metrolist.shared.ui.screens.playlistOrderControlsText
 import com.metrolist.shared.ui.selection.rememberSelectionState
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.XdgUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -254,7 +255,7 @@ fun PlaylistScreen(
     }
 
     fun coverFiles(id: String): List<File> {
-        val dir = File(XdgUtils.getXdgDataHome(), "metrolist/playlist_covers")
+        val dir = File(XdgUtils.getXdgDataHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/playlist_covers")
         return dir
             .listFiles { _, name ->
                 name == "$id.jpg" || (name.startsWith("${id}_") && name.endsWith(".jpg"))
@@ -267,7 +268,7 @@ fun PlaylistScreen(
         id: String,
     ): String? =
         runCatching {
-            val coversDir = File(XdgUtils.getXdgDataHome(), "metrolist/playlist_covers").apply { mkdirs() }
+            val coversDir = File(XdgUtils.getXdgDataHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/playlist_covers").apply { mkdirs() }
             val dest = File(coversDir, "${id}_${System.currentTimeMillis()}.jpg")
             dest.outputStream().use { output -> output.write(bytes) }
             dest.absolutePath

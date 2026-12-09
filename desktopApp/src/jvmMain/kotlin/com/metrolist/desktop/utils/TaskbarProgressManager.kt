@@ -10,6 +10,7 @@ import androidx.compose.ui.awt.ComposeWindow
 import com.metrolist.desktop.state.playback.PlayerState
 import com.metrolist.desktop.window.windowsTaskbarExecutor
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.OsUtil
 import dev.nucleusframework.core.runtime.tools.LinuxDesktopFileDetector
 import dev.nucleusframework.taskbarprogress.TaskbarProgress
@@ -57,7 +58,7 @@ internal object TaskbarProgressManager {
                     ?.takeIf(String::isNotEmpty)
                     ?.let { "$it.desktop" }
                     ?: LinuxDesktopFileDetector.desktopFilename
-                    ?: "Metrolist.desktop"
+                    ?: "${DesktopAppIdentity.DESKTOP_ID}.desktop"
         } else if (OsUtil.isWindows) {
             windowsHwnd = (window as? ComposeWindow)?.takeIf { it.isDisplayable }?.windowHandle ?: 0L
             if (windowsHwnd == 0L) return

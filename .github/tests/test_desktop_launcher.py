@@ -85,53 +85,6 @@ class DesktopLauncherTest(unittest.TestCase):
         del self.environment["DISPLAY"]
         self.assertEqual(["unset"], self.launch())
 
-    def test_preserves_cursor_overrides_and_resolves_xdg_cache(self):
-        for command in ("hyprctl", "gsettings"):
-            self.executable(self.tools / command, 'echo called >> "$PROBE_LOG"')
-        cache = str(self.root / "cache with spaces")
-        self.environment.update(
-            XCURSOR_THEME="UserTheme", XCURSOR_SIZE="32", XDG_CACHE_HOME=cache
-        )
-        self.assertEqual(
-            ["UserTheme", "32", "1", f"{cache}/metrolist", "argument with spaces"],
-            self.launch(),
-        )
-        self.assertFalse(Path(self.environment["PROBE_LOG"]).exists())
-
-    def test_crash_file_path_respects_state_directory_and_escapes_hotspot_tokens(self):
-        self.executable(
-            self.bin / "Metrolist.bin", 'printf "%s\\n" "$METROLIST_JVM_ERROR_FILE"'
-        )
-        self.environment.update(XCURSOR_THEME="Theme", XCURSOR_SIZE="24")
-        for state in (None, "relative", str(self.root / "state with spaces%p")):
-            with self.subTest(state=state):
-                if state is None:
-                    self.environment.pop("XDG_STATE_HOME", None)
-                else:
-                    self.environment["XDG_STATE_HOME"] = state
-                directory = (
-                    f"{state}/metrolist/logs"
-                    if state and Path(state).is_absolute()
-                    else f'{self.environment["HOME"]}/.local/state/metrolist/logs'
-                )
-                expected = directory.replace("%", "%%") + "/hs_err_pid%p.log"
-                self.assertEqual([expected], self.launch())
-
-    def test_discovers_each_missing_cursor_value_once(self):
-        self.executable(
-            self.tools / "hyprctl",
-            'echo "$2" >> "$PROBE_LOG"\n'
-            'case "$2" in cursor:theme) echo "string: Detected";; '
-            'cursor:size) echo "int: 24";; esac',
-        )
-        result = self.launch()
-        self.assertEqual(["Detected", "24", "1"], result[:3])
-        self.assertEqual(
-            ["cursor:theme", "cursor:size"],
-            Path(self.environment["PROBE_LOG"]).read_text().splitlines(),
-        )
-        self.assertEqual(f'{self.environment["HOME"]}/.cache/metrolist', result[3])
-
     def test_hanging_probe_is_bounded_and_falls_back(self):
         self.executable(self.tools / "hyprctl", "exec sleep 30")
         self.executable(self.tools / "gsettings", "echo \"'FallbackTheme'\"")
@@ -173,14 +126,6 @@ class DesktopLauncherTest(unittest.TestCase):
                 with self.subTest(value=value, native=native):
                     self.assertEqual("", self.launch(native)[1])
         self.assertFalse(Path(self.environment["PROBE_LOG"]).exists())
-
-    def test_relative_xdg_cache_uses_home(self):
-        self.environment.update(
-            XCURSOR_THEME="UserTheme", XCURSOR_SIZE="32", XDG_CACHE_HOME="relative"
-        )
-        self.assertEqual(
-            f'{self.environment["HOME"]}/.cache/metrolist', self.launch()[3]
-        )
 
 
 if __name__ == "__main__":

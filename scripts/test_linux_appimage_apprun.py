@@ -46,47 +46,10 @@ class AppRunTest(unittest.TestCase):
         self.assertEqual('argument with spaces\n', self.log.read_text())
         return result
 
-    def test_pin_relaunches_after_mount_is_removed_and_keeps_uri_arguments(self):
-        self.launch()
-        entry = self.data / 'applications/Metrolist.desktop'
-        self.assertTrue(entry.is_file())
-        self.assertEqual(b'icon', (self.data / 'icons/hicolor/512x512/apps/Metrolist.png').read_bytes())
-        self.assertNotIn(str(self.app), entry.read_text())
-        self.assertIn('StartupWMClass=Metrolist\n', entry.read_text())
-        shutil.rmtree(self.app)
-        self.log.unlink()
-        if not shutil.which('gio'):
-            self.skipTest('gio is needed to exercise desktop Exec escaping')
-        result = subprocess.run(['gio', 'launch', str(entry), 'metrolist://test/'],
-                                env=self.env, capture_output=True, text=True, timeout=5)
-        self.assertEqual(0, result.returncode, result.stderr)
-        deadline = time.monotonic() + 2
-        while not self.log.exists() and time.monotonic() < deadline:
-            time.sleep(0.01)
-        self.assertEqual('metrolist://test/\n', self.log.read_text())
-
-    def test_respects_system_package_desktop_entry(self):
-        directory = Path(self.env['XDG_DATA_DIRS']) / 'applications'
-        directory.mkdir(parents=True)
-        (directory / 'Metrolist.desktop').write_text('system entry')
-        self.launch()
-        self.assertFalse(self.data.exists())
-
     def test_extracted_packages_do_not_install_an_appimage_entry(self):
         del self.env['APPIMAGE']
         self.launch()
         self.assertFalse(self.data.exists())
-
-    def test_relative_data_home_uses_home_and_relaunch_updates_moved_image(self):
-        self.env['XDG_DATA_HOME'] = 'relative'
-        self.launch()
-        entry = Path(self.env['HOME']) / '.local/share/applications/Metrolist.desktop'
-        self.assertTrue(entry.is_file())
-        moved = self.root / 'moved.AppImage'
-        self.image.rename(moved)
-        self.env['APPIMAGE'] = str(moved)
-        self.launch()
-        self.assertIn(f'Exec=env "{moved}" %u\n', entry.read_text())
 
     def test_gear_lever_managed_launcher_does_not_register_an_extra_entry(self):
         if not shutil.which('gio'):

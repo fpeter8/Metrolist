@@ -8,6 +8,7 @@ import com.metrolist.innertubex.extraction.strategy.PoTokenProviderKind
 import com.metrolist.shared.network.HttpFailureLog
 import com.metrolist.shared.network.sharedHttpEngine
 import com.metrolist.shared.network.sharedHttpTransportHandlesFailures
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.OsUtil
 import com.metrolist.shared.utils.XdgUtils
 import com.metrolist.shared.youtube.logging.YtLogger
@@ -630,9 +631,9 @@ class DesktopTokenProvider internal constructor(
         }.getOrDefault(false)
     }
 
-    /** Downloads the upstream sidecar into $XDG_CACHE_HOME/metrolist/bgutil-pot-provider when absent. */
+    /** Downloads the upstream sidecar into $XDG_CACHE_HOME/metrolist-fork/bgutil-pot-provider when absent. */
     private suspend fun cachedSidecarPath(spec: BinarySpec): String? {
-        val cacheRoot = File(XdgUtils.getXdgCacheHome(), "metrolist/bgutil-pot-provider")
+        val cacheRoot = File(XdgUtils.getXdgCacheHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/bgutil-pot-provider")
         val target = File(cacheRoot, spec.binaryFileName)
         if (isLikelyNativeBinary(target)) {
             if (sha256(target) == spec.assetSha256) {

@@ -1,5 +1,6 @@
 package com.metrolist.desktop.nativeimage;
 
+import com.metrolist.shared.utils.DesktopAppIdentity;
 import com.metrolist.shared.utils.XdgUtils;
 import com.oracle.svm.core.annotate.Substitute;
 import com.oracle.svm.core.annotate.TargetClass;
@@ -11,7 +12,7 @@ final class NativeCrashLog {
     static void configure() {
         if (configured) return;
         try {
-            File directory = new File(XdgUtils.INSTANCE.getXdgStateHome(), "metrolist/logs");
+            File directory = new File(XdgUtils.INSTANCE.getXdgStateHome(), DesktopAppIdentity.DIRECTORY_NAME + "/logs");
             if (!directory.isDirectory() && !directory.mkdirs()) {
                 throw new IllegalStateException("Cannot create native crash log directory: " + directory);
             }

@@ -10,6 +10,7 @@ import com.metrolist.shared.constants.DelegatedSessionIdKey
 import com.metrolist.shared.constants.DiscordPendingAuthSessionKey
 import com.metrolist.shared.constants.LyricsOpenRouterOAuthKey
 import com.metrolist.shared.constants.LyricsOpenRouterOAuthSessionKey
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.LogBridge
 import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.utils.OsUtil
@@ -45,7 +46,7 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
 import com.russhwolf.settings.Settings as KmpSettings
 
-private const val APP_DIR_NAME = "metrolist"
+private const val APP_DIR_NAME = DesktopAppIdentity.DIRECTORY_NAME
 private const val SETTINGS_FILE_NAME = "settings.properties"
 private const val SECRETS_FILE_NAME = "secrets.properties"
 private const val WINDOWS_SECRET_ENTROPY = "MetrolistDesktopSecretsV1"
@@ -568,13 +569,8 @@ private fun migrateLegacyPreferences(
 ) {
     // Global preferences belong to the installed copy; a portable copy must not import or clear its credentials.
     if (PortableMode.directory != null) return
-    val root = Preferences.userRoot()
-    val legacyNodes =
-        listOf(
-            root,
-            root.node("/com/metrolist/composeApp/state"),
-            root.node("/com/metrolist/desktop/state"),
-        )
+    // Fork: these preferences belong to upstream's install, so they are neither imported nor cleared.
+    val legacyNodes = emptyList<Preferences>()
     val legacySecretAliases =
         mapOf(
             "innerTubeCookie" to listOf("innerTubeCookie", "COOKIES"),
@@ -997,9 +993,9 @@ internal class LinuxSecretServiceStore(
         val attributes =
             listOf(
                 "service",
-                "com.metrolist.desktop",
+                DesktopAppIdentity.APP_ID,
                 "schema",
-                "metrolist-settings",
+                DesktopAppIdentity.KEYRING_SCHEMA,
                 "account",
                 PortableMode.id?.let { "desktop-secrets-portable-$it" } ?: "desktop-secrets",
             )

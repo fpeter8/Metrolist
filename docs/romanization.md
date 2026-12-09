@@ -19,7 +19,7 @@ The host shares one lazy `DictionaryPacks` store between the romanizer and detec
 Storage paths are:
 
 - Android: `noBackupFilesDir/glyphmind`.
-- Desktop: `$XDG_DATA_HOME/metrolist/glyphmind`, resolved by `XdgUtils`.
+- Desktop: `$XDG_DATA_HOME/metrolist-fork/glyphmind`, resolved by `XdgUtils`.
 - iOS: `Application Support/metrolist/glyphmind`, excluded from backup.
 
 After successful preparation, Metrolist removes the retired `japanese-dictionary` directory on that platform. Packs stay outside evictable caches. Glyphmind's [pack documentation](https://github.com/nyxiereal/glyphmind/blob/main/docs/packs.md) describes generation, formats and notices.

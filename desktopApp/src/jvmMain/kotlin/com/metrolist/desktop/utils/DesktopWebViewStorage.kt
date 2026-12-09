@@ -1,5 +1,6 @@
 package com.metrolist.desktop.utils
 
+import com.metrolist.shared.utils.DesktopAppIdentity
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.LinkOption
@@ -32,7 +33,7 @@ internal fun desktopWebViewDataDirectory(
 
         else -> {
             val xdgDirectory = xdgDataHome?.takeIf(String::isNotBlank)?.let(::File)?.takeIf(File::isAbsolute)
-            File(xdgDirectory ?: File(userHome, ".local/share"), "Metrolist/WebView")
+            File(xdgDirectory ?: File(userHome, ".local/share"), "${DesktopAppIdentity.DESKTOP_ID}/WebView")
         }
     }
 

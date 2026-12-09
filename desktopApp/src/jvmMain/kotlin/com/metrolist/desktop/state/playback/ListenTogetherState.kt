@@ -45,6 +45,7 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.network.HttpFailureLog
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.XdgUtils
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
@@ -162,7 +163,7 @@ object ListenTogetherState {
     private fun presentationText(key: ListenTogetherText): String = presentationTextMap[key].orEmpty()
 
     private fun migrateLegacySettings() {
-        val legacyFile = File(XdgUtils.getXdgConfigHome(), "metrolist/listen_together.properties")
+        val legacyFile = File(XdgUtils.getXdgConfigHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/listen_together.properties")
         val migratedFile = File(legacyFile.parentFile, "${legacyFile.name}.migrated")
         if (!legacyFile.isFile || migratedFile.exists()) return
         val properties = Properties().apply { legacyFile.inputStream().use { load(it) } }

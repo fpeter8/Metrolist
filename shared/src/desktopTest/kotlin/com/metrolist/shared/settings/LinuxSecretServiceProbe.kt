@@ -1,5 +1,6 @@
 package com.metrolist.shared.settings
 
+import com.metrolist.shared.utils.DesktopAppIdentity
 import java.io.File
 import java.nio.file.Files
 import java.util.Properties
@@ -171,7 +172,14 @@ object LinuxSecretServiceProbe {
                     1,
                     runLinuxCredentialCommand(
                         listOf("secret-tool", "store", "--label=Metrolist Desktop Secrets") +
-                            listOf("service", "com.metrolist.desktop", "schema", "metrolist-settings", "account", "desktop-secrets"),
+                            listOf(
+                                "service",
+                                DesktopAppIdentity.APP_ID,
+                                "schema",
+                                DesktopAppIdentity.KEYRING_SCHEMA,
+                                "account",
+                                "desktop-secrets",
+                            ),
                         "innerTubeCookie=must-not-replace-unreadable",
                     ).exit,
                 )

@@ -56,7 +56,7 @@ The source recipe and verification live in `aur/`. The generator writes `aur/rel
 
 The sandbox includes PipeWire's client library and plugins for native audio output. It includes `glib-networking` and adds its GIO modules to `GIO_EXTRA_MODULES` for WebKitGTK TLS, preserving any existing module paths.
 
-Nix and Arch install `Metrolist.desktop`, matching the AppImage and native AppImage desktop files, `StartupWMClass=Metrolist` and the Linux window's `Metrolist` app ID.
+Nix installs `Metrolist.desktop` from upstream's release AppImage, matching its `StartupWMClass=Metrolist` and upstream's `Metrolist` window app ID. This fork's Arch recipe installs `Metrolist-Fork.desktop` with `StartupWMClass=Metrolist-Fork`, matching the fork's AppImage and native AppImage desktop files and its Linux window's `Metrolist-Fork` app ID.
 
 ```sh
 nix build path:./build/distribution/nix
@@ -67,7 +67,7 @@ The root flake reads the committed `packaging/release.json`, so `nix run github:
 
 ## Flatpak
 
-Metrolist is distributed as a Flatpak only through [flatpark](https://github.com/flatpark/flatpark), which repackages the release AppImage as `com.metrolist.desktop` and diffs its permissions against [our source manifest](../flatpak/com.metrolist.desktop.yaml). Keep that manifest's path, app ID and permissions current. Metrolist is not submitted to Flathub.
+Metrolist is distributed as a Flatpak only through [flatpark](https://github.com/flatpark/flatpark), which repackages the release AppImage as `com.metrolist.desktop` and diffs its permissions against [our source manifest](../flatpak/com.metrolist.desktop.fork.yaml). Keep that manifest's path, app ID and permissions current. Metrolist is not submitted to Flathub.
 
 The `flatpark` job in `release.yml` runs [flatpark/publish-action](https://github.com/flatpark/publish-action) after publication, so flatpark picks up the release within minutes instead of at its twice-daily sweep. It needs no secret.
 

@@ -2,6 +2,7 @@ package com.metrolist.shared.storage
 
 import coil3.disk.DiskCache
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.PortableMode
 import com.metrolist.shared.utils.XdgUtils
 import okio.Path.Companion.toPath
@@ -64,7 +65,7 @@ class DesktopAnimatedArtworkCache internal constructor(
             val directory =
                 when {
                     PortableMode.directory != null -> {
-                        File(XdgUtils.getXdgDataHome(), "metrolist")
+                        File(XdgUtils.getXdgDataHome(), DesktopAppIdentity.DIRECTORY_NAME)
                     }
 
                     System.getProperty("os.name").startsWith("Windows", ignoreCase = true) -> {
@@ -79,7 +80,7 @@ class DesktopAnimatedArtworkCache internal constructor(
                     }
 
                     else -> {
-                        File(XdgUtils.getXdgDataHome(), "metrolist")
+                        File(XdgUtils.getXdgDataHome(), DesktopAppIdentity.DIRECTORY_NAME)
                     }
                 }
             DesktopAnimatedArtworkCache(File(directory, "animated_artwork_cache"), Settings.shared.animatedArtworkCacheSize * 1024L * 1024)

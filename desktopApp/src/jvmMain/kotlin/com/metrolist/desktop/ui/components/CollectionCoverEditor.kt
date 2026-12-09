@@ -14,6 +14,7 @@ import com.metrolist.shared.generated.resources.edit_playlist_cover
 import com.metrolist.shared.playlist.storeCollectionCover
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.CollectionCoverDialog
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.XdgUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -28,7 +29,7 @@ fun CollectionCoverEditor(
     val scope = rememberCoroutineScope()
     var busy by remember(type) { mutableStateOf(false) }
     var failed by remember(type) { mutableStateOf(false) }
-    val directory = remember { File(XdgUtils.getXdgDataHome(), "metrolist/playlist_covers") }
+    val directory = remember { File(XdgUtils.getXdgDataHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/playlist_covers") }
     val title = stringResource(Res.string.edit_playlist_cover)
 
     fun save(source: File?) {

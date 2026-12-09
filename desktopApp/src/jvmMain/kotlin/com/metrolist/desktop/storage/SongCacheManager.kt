@@ -27,6 +27,7 @@ import com.metrolist.shared.playback.ffmpeg.DirectPlaybackCache
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.storage.audioCacheBudget
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.PortableMode
 import com.metrolist.shared.utils.XdgUtils
 import com.metrolist.shared.youtube.extraction.models.toContentHints
@@ -168,14 +169,14 @@ object SongCacheManager {
     private val settingsDir by lazy {
         File(
             XdgUtils.getXdgConfigHome(),
-            "metrolist",
+            DesktopAppIdentity.DIRECTORY_NAME,
         ).also { check(it.mkdirs() || it.isDirectory) }
     }
     private val cacheSettingsFile by lazy { File(settingsDir, "cache.properties") }
     val cacheDir: File by lazy {
         File(
             XdgUtils.getXdgCacheHome(),
-            "metrolist/cache",
+            "${DesktopAppIdentity.DIRECTORY_NAME}/cache",
         ).also { check(it.mkdirs() || it.isDirectory) }
     }
     private val indexFile by lazy { File(cacheDir, CACHE_INDEX_FILE_NAME) }

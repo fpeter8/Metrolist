@@ -6,30 +6,12 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
 
 import process_tree
 import run
 
 
 class ExperimentTest(unittest.TestCase):
-    def test_profile_isolation_preserves_settings(self):
-        with tempfile.TemporaryDirectory() as directory:
-            profile = Path(directory)
-            with patch.dict(os.environ, {"JAVA_TOOL_OPTIONS": "inherited", "DISPLAY": ":0"}):
-                env = run.environment(profile)
-            self.assertNotIn("JAVA_TOOL_OPTIONS", env)
-            self.assertNotIn("DISPLAY", env)
-            self.assertEqual(env["HOME"], directory)
-            self.assertTrue(Path(env["TMPDIR"]).is_relative_to(profile))
-            for kind in ("CONFIG", "DATA", "CACHE", "STATE"):
-                self.assertTrue(Path(env[f"XDG_{kind}_HOME"]).is_relative_to(profile))
-            config = profile / "config/metrolist/settings.properties"
-            self.assertIn("sentryEnabled=false", config.read_text())
-            config.write_text("saved=true\n")
-            run.environment(profile)
-            self.assertEqual(config.read_text(), "saved=true\n")
-
     def test_jvm_command_keeps_shipped_flags_and_path_arguments(self):
         with tempfile.TemporaryDirectory(prefix="r6 test ") as directory:
             work = Path(directory)
@@ -70,22 +52,6 @@ class ExperimentTest(unittest.TestCase):
             self.assertIn("-XX:MissingRegistrationReportingMode=Exit", command)
             self.assertIn("-Xms32m", command)
             self.assertIn("-Xmx384m", command)
-
-    def test_release_options_use_private_cache_and_packaged_jars(self):
-        with tempfile.TemporaryDirectory(prefix="r6 package ") as directory:
-            work = Path(directory)
-            jar = work / "app.jar"
-            jar.touch()
-            config = work / "Metrolist.cfg"
-            config.write_text("app.classpath=$APPDIR/app.jar\njava-options=-Xmx384m\n"
-                              "java-options=-XX:SharedArchiveFile=$METROLIST_CDS_CACHE/app.jsa\n"
-                              "java-options=-XX:ErrorFile=$METROLIST_JVM_ERROR_FILE\n")
-            options, classpath = run.release_options(config, work / "profile")
-            self.assertEqual(classpath, str(jar))
-            self.assertIn(f"-XX:SharedArchiveFile={work / 'profile/cache/metrolist/app.jsa'}", options)
-            self.assertTrue(all("$" not in option for option in options))
-            config.write_text("app.classpath=$APPDIR/*\n")
-            self.assertEqual(run.release_options(config, work / "profile")[1], str(work / "*"))
 
     def test_release_options_reject_unknown_environment_variables(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -26,6 +26,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.storage.DownloadedPlaylists
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.PortableMode
 import com.metrolist.shared.utils.XdgUtils
 import com.metrolist.shared.youtube.extraction.models.toContentHints
@@ -265,7 +266,8 @@ object DownloadManager {
     private val _downloadTitles = MutableStateFlow<Map<String, String>>(emptyMap())
     val downloadTitles: StateFlow<Map<String, String>> = _downloadTitles.asStateFlow()
 
-    fun getDefaultDownloadDir(): File = File(XdgUtils.getXdgDataHome(), "metrolist/downloads").also { it.mkdirs() }
+    fun getDefaultDownloadDir(): File =
+        File(XdgUtils.getXdgDataHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/downloads").also { it.mkdirs() }
 
     fun getDownloadDir(): File =
         Settings.shared.customDownloadPath
@@ -287,7 +289,7 @@ object DownloadManager {
         get() = getDownloadDir()
 
     private val downloadMetadataFile: File by lazy {
-        val dir = File(XdgUtils.getXdgStateHome(), "metrolist").also { check(it.mkdirs() || it.isDirectory) }
+        val dir = File(XdgUtils.getXdgStateHome(), DesktopAppIdentity.DIRECTORY_NAME).also { check(it.mkdirs() || it.isDirectory) }
         File(dir, "downloads.json")
     }
 

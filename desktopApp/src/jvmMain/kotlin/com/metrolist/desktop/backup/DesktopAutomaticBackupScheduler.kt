@@ -6,6 +6,7 @@ import com.metrolist.shared.backup.AutoBackupFrequency
 import com.metrolist.shared.backup.defaultBackupFilename
 import com.metrolist.shared.backup.isAutoBackupDue
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.XdgUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -43,7 +44,7 @@ object DesktopAutomaticBackupScheduler {
                 while (true) {
                     snapshotFlow { settings.credentialsPending }.first { !it }
                     if (pruningPending) {
-                        val directory = File(XdgUtils.getXdgDataHome(), "metrolist/automatic-backups")
+                        val directory = File(XdgUtils.getXdgDataHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/automatic-backups")
                         val pruneResult = withContext(Dispatchers.IO) { runCatching { pruneBackups(directory) } }
                         pruningPending = pruneResult.isFailure
                         if (pruneResult.isFailure) {
@@ -55,7 +56,7 @@ object DesktopAutomaticBackupScheduler {
                     }
                     val now = System.currentTimeMillis()
                     if (isAutoBackupDue(settings.autoBackupLastSuccessEpochMillis, now, frequency)) {
-                        val directory = File(XdgUtils.getXdgDataHome(), "metrolist/automatic-backups")
+                        val directory = File(XdgUtils.getXdgDataHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/automatic-backups")
                         val destination = File(directory, "${defaultBackupFilename(BACKUP_FILENAME_PREFIX)}.zip")
                         val result =
                             withContext(Dispatchers.IO + NonCancellable) {
@@ -94,7 +95,7 @@ object DesktopAutomaticBackupScheduler {
     }
 
     fun listBackups(): List<File> =
-        File(XdgUtils.getXdgDataHome(), "metrolist/automatic-backups")
+        File(XdgUtils.getXdgDataHome(), "${DesktopAppIdentity.DIRECTORY_NAME}/automatic-backups")
             .listFiles { file -> file.isFile && file.extension == "zip" }
             .orEmpty()
             .sortedByDescending(File::lastModified)

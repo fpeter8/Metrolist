@@ -1,6 +1,7 @@
 package com.metrolist.desktop.utils
 
 import com.metrolist.desktop.window.runOnDesktopUiThread
+import com.metrolist.shared.utils.DesktopAppIdentity
 import com.metrolist.shared.utils.XdgUtils
 import java.nio.channels.FileChannel
 import java.nio.channels.FileLock
@@ -134,8 +135,8 @@ internal class SingleInstanceLock(
 object DesktopSingleInstance {
     private val lock =
         SingleInstanceLock(
-            directory = XdgUtils.getXdgStateHome().toPath().resolve("metrolist"),
-            identifier = "metrolist",
+            directory = XdgUtils.getXdgStateHome().toPath().resolve(DesktopAppIdentity.DIRECTORY_NAME),
+            identifier = DesktopAppIdentity.DIRECTORY_NAME,
         )
     private val pendingPayloads = ConcurrentLinkedQueue<String>()
 

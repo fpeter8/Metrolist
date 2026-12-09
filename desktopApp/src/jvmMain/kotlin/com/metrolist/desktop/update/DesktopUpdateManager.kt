@@ -39,6 +39,8 @@ import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 
 object DesktopUpdateManager {
+    // This fork publishes no releases, and upstream's releases do not contain its patches.
+    internal const val UPDATES_ENABLED = false
     private const val API_BASE = "https://api.github.com/repos/MetrolistGroup/Metrolist"
     internal const val RELEASES_URL = "$API_BASE/releases?per_page=50"
     private const val REGISTRY_PATH = "Software\\Metrolist\\Desktop"
@@ -60,6 +62,7 @@ object DesktopUpdateManager {
     suspend fun checkForRecovery(): Result<RecoveryRelease?> =
         withContext(Dispatchers.IO) {
             runCatching {
+                if (!UPDATES_ENABLED) return@runCatching null
                 val releasesJson = getReleaseJson(RELEASES_URL)
                 // A crash offers the nightly even on the stable channel, since it may already carry the fix.
                 (findUpdate(releasesJson, BuildConfig.APP_VERSION) ?: newNightly(parseReleases(releasesJson), confirm = false))
@@ -76,6 +79,7 @@ object DesktopUpdateManager {
     suspend fun check(): Result<List<GitHubDesktopRelease>> =
         withContext(Dispatchers.IO) {
             runCatching {
+                if (!UPDATES_ENABLED) return@runCatching emptyList()
                 Settings.shared.lastUpdateCheckAttemptTimestamp = System.currentTimeMillis()
                 val releases = parseReleases(getReleaseJson(RELEASES_URL))
                 currentCoroutineContext().ensureActive()
@@ -88,6 +92,7 @@ object DesktopUpdateManager {
     suspend fun cachedReleases(): List<GitHubDesktopRelease> =
         withContext(Dispatchers.IO) {
             runCatching {
+                if (!UPDATES_ENABLED) return@runCatching emptyList()
                 if (Settings.shared.updateCacheSource != "desktop-github-releases-metrolist-v1") {
                     Settings.shared.cachedUpdateReleasesJson = ""
                     Settings.shared.lastUpdateCheckTimestamp = 0L

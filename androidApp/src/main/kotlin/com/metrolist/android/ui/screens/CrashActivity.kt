@@ -82,6 +82,7 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.metrolist.android.BuildConfig
 import com.metrolist.android.MainActivity
 import com.metrolist.android.R
 import com.metrolist.android.ui.screens.settings.UpdateDetailsScreen
@@ -225,6 +226,7 @@ class CrashActivity : ComponentActivity() {
                         }
                     }
                     LaunchedEffect(Unit) {
+                        if (!BuildConfig.UPDATER_ENABLED) return@LaunchedEffect
                         val available =
                             AppUpdateManager.check(
                                 this@CrashActivity,
@@ -471,7 +473,9 @@ private fun CrashScreen(
                     )
                 }
             }
-            CrashUpdateButton(onUpdate)
+            if (BuildConfig.UPDATER_ENABLED) {
+                CrashUpdateButton(onUpdate)
+            }
             CrashUploadStatus(
                 state = uploadState,
                 onRetry = onRetryUpload,

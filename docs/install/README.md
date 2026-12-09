@@ -25,7 +25,7 @@ The workflows do not produce MSI, DEB, RPM or Flatpak files. DEB/RPM Gradle targ
 
 ## Before updating or uninstalling
 
-The in-app update checks on Android, desktop and iOS follow upstream's releases. Those packages do not contain this fork's patches, so update by building again from this branch and installing that build.
+This fork's Android and desktop builds have no in-app updater, because upstream's packages do not contain its patches. Update by building again from this branch and installing that build.
 
 Export a backup from Metrolist's settings and keep it outside the installation directory or mobile app storage. Keep downloaded music separately if you need it. Do not assume a backup includes every downloaded audio file.
 

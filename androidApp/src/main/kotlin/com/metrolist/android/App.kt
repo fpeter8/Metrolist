@@ -350,7 +350,7 @@ class App :
             BlockedContent.refreshAiSlopBlocklist()
         }
 
-        AppUpdateManager.ensureNotificationChannel(this)
+        if (BuildConfig.UPDATER_ENABLED) AppUpdateManager.ensureNotificationChannel(this)
         val nm = NotificationManagerCompat.from(this)
         nm.createNotificationChannel(
             NotificationChannelCompat

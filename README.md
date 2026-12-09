@@ -6,6 +6,7 @@
 > - `fork-docs`: drop upstream's download and install channels, support, credits, translation and contributor sections (one line points to upstream instead) and political messaging from the docs, and document building, installing and updating from this branch instead.
 > - `fork-no-politics`: remove the About screen's "stands with Palestine" line and the desktop app's refusal to start on Omarchy.
 > - `fork-flatpak-branch`: build the local Flatpak from the `fork` branch instead of the upstream mirror `main`.
+> - `fork-no-upstream-services`: turn off the in-app updater and upstream's Sentry crash reporting on Android and desktop.
 
 <div style="display: flex; gap: 1rem;">
   <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" height="200" />

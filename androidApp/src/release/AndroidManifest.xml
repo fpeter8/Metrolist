@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The fork's updater is off (UPDATER_ENABLED=false): drop what only it uses, as the izzy build does. -->
+    <uses-permission
+        android:name="android.permission.REQUEST_INSTALL_PACKAGES"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+        tools:node="remove" />
+    <uses-permission
+        android:name="moe.shizuku.manager.permission.API_V23"
+        tools:node="remove" />
+
     <application>
         <meta-data
             android:name="io.sentry.auto-init"
@@ -10,5 +23,17 @@
         <meta-data
             android:name="io.sentry.tombstone.attach-raw"
             android:value="true" />
+        <receiver
+            android:name="com.metrolist.android.update.CrashUpdateInstallReceiver"
+            tools:node="remove" />
+        <receiver
+            android:name="com.metrolist.android.update.UpdateInstallReceiver"
+            tools:node="remove" />
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            tools:node="remove" />
+        <meta-data
+            android:name="moe.shizuku.client.V3_SUPPORT"
+            tools:node="remove" />
     </application>
 </manifest>

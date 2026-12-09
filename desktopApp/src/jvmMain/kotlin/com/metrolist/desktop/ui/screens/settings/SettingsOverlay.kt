@@ -55,6 +55,7 @@ import com.metrolist.desktop.storage.DownloadManager
 import com.metrolist.desktop.storage.SongCacheManager
 import com.metrolist.desktop.ui.components.LocalCaptionBarInsets
 import com.metrolist.desktop.ui.components.rememberMetroEqProfilePicker
+import com.metrolist.desktop.update.DesktopUpdateManager
 import com.metrolist.desktop.utils.AppLogger
 import com.metrolist.desktop.utils.DesktopFontManager
 import com.metrolist.desktop.utils.SentryManager
@@ -132,7 +133,7 @@ fun SettingsOverlay(colorScheme: ColorScheme) {
         buildSet {
             add(SettingsPageId.STORAGE)
             add(SettingsPageId.BACKUP_RESTORE)
-            add(SettingsPageId.UPDATES)
+            if (DesktopUpdateManager.UPDATES_ENABLED) add(SettingsPageId.UPDATES)
             add(SettingsPageId.ABOUT)
             if (devtoolsUnlocked) add(SettingsPageId.DEVTOOLS)
         }

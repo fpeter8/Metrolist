@@ -170,6 +170,7 @@ object DesktopCrashRecovery {
                 action(Res.string.crash_close) { exitProcess(0) }
                 val update = action(Res.string.crash_updates_checking) {}
                 update.isEnabled = false
+                update.isVisible = DesktopUpdateManager.UPDATES_ENABLED
                 frame.add(actions, BorderLayout.SOUTH)
                 frame.setSize(900, 650)
                 frame.setLocationRelativeTo(null)

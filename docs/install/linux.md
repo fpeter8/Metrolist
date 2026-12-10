@@ -42,9 +42,7 @@ This build has its own Linux identity, so it installs and runs next to upstream'
 | Portable folder | `.metrolist-fork` | `.metrolist` |
 | Local Flatpak app ID | `com.metrolist.desktop.fork` | `com.metrolist.desktop` |
 
-The first launch starts with an empty library and imports nothing from upstream's install. To move a library, export a backup in upstream's Metrolist and restore it here. Both apps open `metrolist://` and `metrolist-auth://` links, so such a link goes to whichever app registered as their handler last. Casting serves audio on TCP port 57643, so only one of the two can cast at a time.
-
-A Flatpak never registers the Discord handler again once another install has taken it. A Discord sign-in in either app's AppImage or package takes `metrolist-auth` from the other app's Flatpak, and that Flatpak's Discord sign-in then opens the wrong app until you reset the handler, for example with `xdg-mime default <its app ID>.desktop x-scheme-handler/metrolist-auth`.
+The first launch starts with an empty library and imports nothing from upstream's install. To move a library, export a backup in upstream's Metrolist and restore it here. Both apps open `metrolist://` links, so such a link goes to whichever app registered as its handler last. This fork has no Discord integration and never claims `metrolist-auth://`. If an earlier build of this fork signed in to Discord, it registered `~/.local/share/applications/com.metrolist.desktop.fork.discord-auth.desktop`; delete that file and give the handler back to upstream's app, for example with `xdg-mime default com.metrolist.desktop.desktop x-scheme-handler/metrolist-auth`. Casting serves audio on TCP port 57643, so only one of the two can cast at a time.
 
 Both Flatpaks request the same tray name, `org.kde.StatusNotifierItem-2-1`, because each app runs as PID 2 in its sandbox. With upstream's and this Flatpak running at once, the one started second may show no tray icon. This has not been tested.
 

@@ -149,7 +149,9 @@ object DiscordRpcManager {
         currentIsPlaying = false
     }
 
-    fun init(httpClient: HttpClient) = init(httpClient, Dispatchers.Default)
+    fun init(httpClient: HttpClient) {
+        if (DISCORD_INTEGRATION_AVAILABLE) init(httpClient, Dispatchers.Default)
+    }
 
     internal fun init(
         httpClient: HttpClient,

@@ -142,7 +142,7 @@ def package(image, target, destination, version, graal=None):
         (app / 'bin/Metrolist').chmod(0o755)
         shutil.copy2(ROOT / 'scripts/linux-appimage-apprun.sh', app / 'AppRun')
         (app / 'AppRun').chmod(0o755)
-        (app / 'Metrolist-Fork.desktop').write_text('[Desktop Entry]\nType=Application\nName=Metrolist\nExec=Metrolist %u\nIcon=Metrolist-Fork\nStartupWMClass=Metrolist-Fork\nComment=Metrolist music client\nCategories=AudioVideo;Player;\nTerminal=false\nMimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;\n')
+        (app / 'Metrolist-Fork.desktop').write_text('[Desktop Entry]\nType=Application\nName=Metrolist\nExec=Metrolist %u\nIcon=Metrolist-Fork\nStartupWMClass=Metrolist-Fork\nComment=Metrolist music client\nCategories=AudioVideo;Player;\nTerminal=false\nMimeType=x-scheme-handler/metrolist;\n')
         shutil.copy2(ROOT / 'desktopApp/src/desktopMain/resources/logo.png', app / 'Metrolist-Fork.png')
         (app / 'resources').symlink_to('lib/native/resources', target_is_directory=True)
         output = destination / (name + '.AppImage')

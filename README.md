@@ -9,6 +9,7 @@
 > - `fork-no-upstream-services`: turn off the in-app updater and upstream's Sentry crash reporting on Android and desktop.
 > - `fork-android-app-id`: use the Android app ID `com.metrolist.music.fork` so this build installs next to upstream's app.
 > - `fork-desktop-identity`: give the Linux desktop build its own data directories (`metrolist-fork`), desktop entry and window class (`Metrolist-Fork`), keyring entry, MPRIS name and Flatpak ID (`com.metrolist.desktop.fork`), and stop importing upstream's legacy data, so it installs and runs next to upstream's.
+> - `fork-no-discord`: switch off the Discord integration: hide its settings page and never start it, and drop the Discord sign-in callback handler on Android and Linux.
 
 <div style="display: flex; gap: 1rem;">
   <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" height="200" />
@@ -54,7 +55,7 @@ DO NOT REMOVE THIS SECTION, I WANT TO ADD IT LATER!!!
 - YouTube Music playback with or without signing in
 - Android 7+, iOS 15+, Windows 10+, macOS 15+ and Linux support
 - Material 3 Expressive design
-- Discord Rich Presence and scrobbling through Last.fm and ListenBrainz
+- Scrobbling through Last.fm and ListenBrainz
 - No ads
 - Listen Together for shared playback online
 - Casting to Google Cast, F-Cast and SONOS devices, and over DLNA (Android and desktop)

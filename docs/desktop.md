@@ -108,6 +108,8 @@ On Windows, native WebView creation failures disable embedded browsers until res
 
 ## Discord login
 
+This fork switches the Discord integration off (`DISCORD_INTEGRATION_AVAILABLE`): its settings page is hidden, the manager never starts and the Linux desktop entries do not claim `metrolist-auth`. The rest of this section describes the code as upstream runs it.
+
 Hiding the window to the tray keeps Discord presence while playback continues. Paused tracks remain visible until they have been paused for two minutes and all app windows are hidden or minimized. Visible windows keep paused presence; dismissing playback shows Browsing instead. Quit, SIGTERM and the JVM shutdown hook clear presence before closing the connection. A fresh connection sends an empty presence before publishing the current activity. A forced process kill cannot run cleanup; Discord controls how long the disconnected Gateway session remains visible. Track-end timestamps describe playback progress and do not guarantee presence expiry.
 
 Presence updates follow track, play/pause, seek, speed, duration, artwork and integration-setting changes. Discord renders elapsed time from playback timestamps, so ordinary progress does not rebuild presence. Disabled integration skips playback updates. Gateway heartbeats keep their protocol schedule.

@@ -56,6 +56,7 @@ import com.metrolist.shared.api.lastfm.LastFM
 import com.metrolist.shared.api.lastfm.LastFmLoginFailure
 import com.metrolist.shared.api.lastfm.lastFmLoginFailure
 import com.metrolist.shared.api.listenbrainz.ListenBrainz
+import com.metrolist.shared.discord.DISCORD_INTEGRATION_AVAILABLE
 import com.metrolist.shared.discord.DiscordActivity
 import com.metrolist.shared.discord.DiscordActivityBuilder
 import com.metrolist.shared.discord.DiscordAuthSession
@@ -761,7 +762,7 @@ private fun buildIntegrationsRegistry(
     builder.rootGroup(
         stringResource(Res.string.integrations),
         *listOfNotNull(
-            SettingsPageId.DISCORD,
+            SettingsPageId.DISCORD.takeIf { DISCORD_INTEGRATION_AVAILABLE },
             SettingsPageId.LAST_FM,
             SettingsPageId.LISTEN_BRAINZ,
             SettingsPageId.DEVICE_CONNECT.takeIf { host.deviceConnect != null },
@@ -769,7 +770,10 @@ private fun buildIntegrationsRegistry(
             SettingsPageId.CAR_LIGHTS.takeIf { host.carLightsSettings != null },
         ).toTypedArray(),
     )
-    return builder.build()
+    val registry = builder.build()
+    if (DISCORD_INTEGRATION_AVAILABLE) return registry
+    // Also keeps the hidden Discord page out of settings search.
+    return registry.copy(pages = registry.pages.filterNot { it.id == SettingsPageId.DISCORD })
 }
 
 @Composable

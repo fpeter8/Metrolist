@@ -54,7 +54,7 @@ StartupWMClass=$forkDesktopId
 Comment=Metrolist music client
 Categories=AudioVideo;Player;
 Terminal=false
-MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;
+MimeType=x-scheme-handler/metrolist;
             """.trimIndent(),
         )
 

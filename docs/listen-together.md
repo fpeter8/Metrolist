@@ -47,7 +47,7 @@ Leaving unlocks local playback. Retry after connection exhaustion resumes transp
 
 Custom servers have an Edit server details action for a local name and maintainer. Editing these labels leaves the URL, connection and remote server metadata unchanged. Removing the server also removes its saved labels.
 
-The master switch defaults on. Disabling it disconnects, cancels requests/retries and clears the saved room session. It blocks creation, joining, restore and invitation entry. Re-enabling does not rejoin. The Integrations setting remains available.
+The master switch defaults off on this fork (`fork-integrations-off`; upstream defaults it on). Disabling it disconnects, cancels requests/retries and clears the saved room session. It blocks creation, joining, restore and invitation entry. Re-enabling does not rejoin. The Integrations setting remains available.
 
 Settings and server management require the switch but not a username. Creating or joining requires a username. Guest preferences do not change the active host's moderation rules. On Android, guest-lock reads must not construct the manager; [playback binding](android-startup.md#service-binding) happens on demand.
 

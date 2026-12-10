@@ -639,7 +639,8 @@ class ListenTogetherManagerLifecycleTest {
 
     @BeforeTest
     fun setUp() {
-        Settings.replaceSharedForTest(Settings(MapSettings()))
+        // The fork defaults Listen Together off; these tests cover the enabled feature.
+        Settings.replaceSharedForTest(Settings(MapSettings()).apply { listenTogetherEnabled = true })
     }
 
     @AfterTest

@@ -11,6 +11,7 @@
 > - `fork-desktop-identity`: give the Linux desktop build its own data directories (`metrolist-fork`), desktop entry and window class (`Metrolist-Fork`), keyring entry, MPRIS name and Flatpak ID (`com.metrolist.desktop.fork`), and stop importing upstream's legacy data, so it installs and runs next to upstream's.
 > - `fork-no-discord`: switch off the Discord integration: hide its settings page and never start it, and drop the Discord sign-in callback handler on Android and Linux.
 > - `fork-no-recaps`: switch off recaps: hide Metrolist Wrapped's Statistics button and Home card, and YouTube's recap shelf on Home.
+> - `fork-integrations-off`: turn the Last.fm scrobbling and Listen Together switches off by default, so every integration starts off.
 
 <div style="display: flex; gap: 1rem;">
   <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" height="200" />

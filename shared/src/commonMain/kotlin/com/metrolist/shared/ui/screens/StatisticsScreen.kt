@@ -173,6 +173,7 @@ import com.metrolist.shared.ui.utils.desktopArrowScroll
 import com.metrolist.shared.ui.utils.rememberGalleryFlingBehavior
 import com.metrolist.shared.ui.utils.segmentedGroupShape
 import com.metrolist.shared.ui.utils.toPolygonShape
+import com.metrolist.shared.ui.wrapped.RECAPS_AVAILABLE
 import com.metrolist.shared.utils.formatDuration
 import com.metrolist.shared.utils.isPullToRefreshSupported
 import kotlinx.coroutines.delay
@@ -343,7 +344,7 @@ fun StatisticsScreen(
                                 },
                                 navigationIcon = { onNavigateBack?.let { BackButton(it) } },
                                 actions = {
-                                    if (showWrapped) {
+                                    if (showWrapped && RECAPS_AVAILABLE) {
                                         onOpenWrapped?.let { open ->
                                             FilledTonalButton(
                                                 onClick = open,

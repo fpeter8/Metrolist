@@ -14,6 +14,7 @@ import com.metrolist.shared.model.isLibrarySection
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.isQuickPicksSection
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.wrapped.RECAPS_AVAILABLE
 import com.metrolist.shared.viewmodels.HomeViewModel.HomeUiState
 
 object HomeShelfBuilder {
@@ -91,6 +92,17 @@ object HomeShelfBuilder {
                                 .forEach { (_, _, items) -> items.mapTo(this, ::canonicalHomeItemId) }
                         }
                     }
+                // Speed Dial also draws from YouTube's recap section, which this fork hides with the recap shelf.
+                val recapItemIds =
+                    if (RECAPS_AVAILABLE) {
+                        emptySet()
+                    } else {
+                        (state.data.orEmpty() + state.sections)
+                            .filter { it.browseId?.startsWith("FEmusic_listening_review") == true }
+                            .flatMap { it.items }
+                            .plus(state.recapPlaylists)
+                            .mapTo(mutableSetOf(), ::canonicalHomeItemId)
+                    }
                 val uniqueSpeedDial =
                     state.speedDialItems
                         .distinctBy(::canonicalHomeItemId)
@@ -99,7 +111,8 @@ object HomeShelfBuilder {
                             isPinned ||
                                 (
                                     !(item is PlaylistItem && (item.isEditable || canonicalHomeItemId(item) in userPlaylistIds)) &&
-                                        canonicalHomeItemId(item) !in hiddenItemIds
+                                        canonicalHomeItemId(item) !in hiddenItemIds &&
+                                        canonicalHomeItemId(item) !in recapItemIds
                                 )
                         }
                 if (uniqueSpeedDial.isNotEmpty()) {
@@ -297,7 +310,7 @@ object HomeShelfBuilder {
                 }
             }
 
-            if (isVisible("recap_playlists", text.recapPlaylists)) {
+            if (RECAPS_AVAILABLE && isVisible("recap_playlists", text.recapPlaylists)) {
                 val uniqueRecap =
                     state.recapPlaylists
                         .distinctBy(::canonicalHomeItemId)

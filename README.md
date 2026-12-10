@@ -10,6 +10,7 @@
 > - `fork-android-app-id`: use the Android app ID `com.metrolist.music.fork` so this build installs next to upstream's app.
 > - `fork-desktop-identity`: give the Linux desktop build its own data directories (`metrolist-fork`), desktop entry and window class (`Metrolist-Fork`), keyring entry, MPRIS name and Flatpak ID (`com.metrolist.desktop.fork`), and stop importing upstream's legacy data, so it installs and runs next to upstream's.
 > - `fork-no-discord`: switch off the Discord integration: hide its settings page and never start it, and drop the Discord sign-in callback handler on Android and Linux.
+> - `fork-no-recaps`: switch off recaps: hide Metrolist Wrapped's Statistics button and Home card, and YouTube's recap shelf on Home.
 
 <div style="display: flex; gap: 1rem;">
   <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" height="200" />

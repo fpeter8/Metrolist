@@ -388,7 +388,7 @@ internal fun migrateLegacySettings(settings: KmpSettings) {
     if (settings.hasKey("similarContent")) {
         val similar = settings.readBooleanOrNull("similarContent")
         if (similar != null) {
-            val autoLoadMore = settings.readBooleanOrNull("autoLoadMore") ?: true
+            val autoLoadMore = settings.readBooleanOrNull("autoLoadMore") ?: false
             settings.putBoolean("autoLoadMore", autoLoadMore && similar)
         }
     }

@@ -939,10 +939,25 @@ internal class AutomotiveMediaLibrary(
             }
         val candidates = filters.flatMap { repository.searchFiltered(request.searchQuery, it).items }
         return when (val match = request.bestMatch(candidates)) {
-            is ArtistItem -> repository.startArtistRadio(match.id).ifEmpty { repository.getArtistSongs(match.id) }
-            is AlbumItem -> repository.getAlbum(match.id)?.songs.orEmpty()
-            is PlaylistItem -> return remoteVoicePlaylist(match.id)
-            else -> emptyList()
+            is ArtistItem -> {
+                if (Settings.shared.autoLoadMore) {
+                    repository.startArtistRadio(match.id).ifEmpty { repository.getArtistSongs(match.id) }
+                } else {
+                    repository.getArtistSongs(match.id)
+                }
+            }
+
+            is AlbumItem -> {
+                repository.getAlbum(match.id)?.songs.orEmpty()
+            }
+
+            is PlaylistItem -> {
+                return remoteVoicePlaylist(match.id)
+            }
+
+            else -> {
+                emptyList()
+            }
         }.let(::filterSongs).let(::AutomotiveVoiceQueue)
     }
 

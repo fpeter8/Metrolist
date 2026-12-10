@@ -1296,7 +1296,8 @@ fun MetrolistApp(
                                             .filterIsInstance<SongItem>()
                                     }.getOrDefault(emptyList())
                                 if (songs.isNotEmpty()) {
-                                    playerConnection.playQueue(songs, finite = true)
+                                    // Without autoLoadMore, "play X" plays the top match rather than every search result.
+                                    playerConnection.playQueue(if (Settings.shared.autoLoadMore) songs else songs.take(1), finite = true)
                                 } else {
                                     pendingSearchQuery = destination.query
                                     pendingOpenPlayer = false

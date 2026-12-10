@@ -205,6 +205,7 @@ import com.metrolist.shared.constants.ShowMiniPlayerPlaylistButtonKey
 import com.metrolist.shared.constants.ShowMiniPlayerSubscribeButtonKey
 import com.metrolist.shared.constants.ShowPlayerCastButtonKey
 import com.metrolist.shared.constants.ShowPlayerVideoButtonKey
+import com.metrolist.shared.constants.ShowRadioActionsKey
 import com.metrolist.shared.constants.ShowTaskbarProgressKey
 import com.metrolist.shared.constants.SleepTimerDefaultFadeOutKey
 import com.metrolist.shared.constants.SleepTimerDefaultFinishCurrentSongKey
@@ -508,7 +509,7 @@ class Settings(
     )
     var androidAutoSongPlaybackMode by preference(
         AndroidAutoSongPlaybackModeKey,
-        AutomotiveSongPlaybackMode.QUEUE,
+        AutomotiveSongPlaybackMode.SINGLE_SONG,
     )
     var carLightsEnabled by preference(CarLightsEnabledKey, false)
     var carLightsAutoConnect by preference(CarLightsAutoConnectKey, true)
@@ -769,7 +770,8 @@ class Settings(
     var swipeToSong by preference(SwipeToSongKey, false)
     var swipeToRemoveSong by preference(SwipeToRemoveSongKey, false)
     var swipeToRemoveFromQueue by preference(SwipeToRemoveFromQueueKey, false)
-    var autoLoadMore by preference(true)
+    var autoLoadMore by preference(false)
+    var showRadioActions by preference(ShowRadioActionsKey, false)
     var classicRecommendations by preference(ClassicRecommendationsKey, false)
     val useLocalHomeRecommendations: Boolean
         get() = classicRecommendations || !hasSupportedYouTubeAuthCookie(innerTubeCookie)
@@ -1342,7 +1344,7 @@ class Settings(
                         }
                         val similar = legacy.remove("similarContent")?.let { legacyBoolean(it) }
                         if (similar != null) {
-                            val autoLoadMore = legacy["autoLoadMore"]?.let(::legacyBoolean) ?: true
+                            val autoLoadMore = legacy["autoLoadMore"]?.let(::legacyBoolean) ?: false
                             legacy["autoLoadMore"] = autoLoadMore && similar
                         }
                         val providerFlags =

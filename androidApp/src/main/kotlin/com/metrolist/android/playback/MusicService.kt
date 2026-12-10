@@ -1296,16 +1296,22 @@ class MusicService :
         serviceScope.launch {
             (application as App).startup.await()
             val startRadioLabel = getString(SharedRes.string.sharedStartRadio)
-            combine(player.currentSong, SongLikeState.likedSongsFlow, _repeatMode, _shuffleModeEnabled) { song, _, repeatMode, shuffle ->
-                listOf(song?.id, song?.id?.let(SongLikeState::isLiked), repeatMode, shuffle)
+            combine(
+                player.currentSong,
+                SongLikeState.likedSongsFlow,
+                _repeatMode,
+                _shuffleModeEnabled,
+                snapshotFlow { Settings.shared.showRadioActions },
+            ) { song, _, repeatMode, shuffle, showRadio ->
+                listOf(song?.id, song?.id?.let(SongLikeState::isLiked), repeatMode, shuffle, showRadio)
             }.distinctUntilChanged().collect {
                 mediaSession?.setMediaButtonPreferences(
                     ImmutableList.copyOf(
-                        listOf(
+                        listOfNotNull(
                             createLikeButton(),
                             createRepeatButton(),
                             createShuffleButton(),
-                            createRadioButton(startRadioLabel),
+                            createRadioButton(startRadioLabel).takeIf { Settings.shared.showRadioActions },
                             createAddToPlaylistButton(),
                         ),
                     ),
@@ -3657,6 +3663,9 @@ class MusicService :
                 }
 
                 MediaSessionConstants.ACTION_TOGGLE_START_RADIO -> {
+                    if (!Settings.shared.showRadioActions) {
+                        return Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
+                    }
                     if (AndroidListenTogetherManager.isGuestPlaybackLocked) {
                         return Futures.immediateFuture(SessionResult(SessionError.ERROR_PERMISSION_DENIED))
                     }
@@ -3918,7 +3927,7 @@ class MusicService :
                         resolveAutomotiveSearchSongQueue(
                             item = item,
                             library = automotiveLibrary,
-                            mode = Settings.shared.androidAutoSongPlaybackMode,
+                            mode = automotiveSongPlaybackMode(),
                         )
                     }
                 val individuallyResolvedSongs =

@@ -179,11 +179,13 @@ internal data class AutoLoadMoreTrigger(
     val shouldLoadMore: Boolean,
 )
 
+// Without autoLoadMore only a radio the user started explicitly gets recommendations; an open-ended queue stays as chosen.
 internal fun shouldBootstrapQueueRecommendations(
     finiteQueue: Boolean,
+    explicitRadioQueue: Boolean,
     autoLoadMore: Boolean,
     hasMorePlaylistPages: Boolean,
-): Boolean = !hasMorePlaylistPages && (!finiteQueue || autoLoadMore)
+): Boolean = !hasMorePlaylistPages && (autoLoadMore || (!finiteQueue && explicitRadioQueue))
 
 internal fun hasUpcomingQueuedTracks(
     queue: List<SongItem>,

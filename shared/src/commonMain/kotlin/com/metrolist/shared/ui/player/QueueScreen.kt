@@ -584,7 +584,7 @@ fun QueueScreen(
                     )
                 }
 
-                if (state.chips.isNotEmpty()) {
+                if (state.chips.isNotEmpty() && Settings.shared.showRadioActions) {
                     ChipShelf(
                         options = state.chips,
                         selectedOption = state.chips.firstOrNull(RadioQueueChip::isSelected),

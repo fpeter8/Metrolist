@@ -192,7 +192,8 @@ internal fun DesktopQueueContent(
                                 totalDuration = totalDuration,
                             ),
                         tracks = tracks,
-                        suggestedTracks = suggestedTracks,
+                        // Desktop suggestions are not queued; tapping one starts a radio, so they go with the radio actions.
+                        suggestedTracks = suggestedTracks.takeIf { Settings.shared.showRadioActions }.orEmpty(),
                         isShuffleOn = PlayerState.shuffleEnabled,
                         repeatMode =
                             when (PlayerState.repeatMode) {

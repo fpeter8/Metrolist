@@ -1119,6 +1119,7 @@ private fun ArtistActionRow(
     val subscribeLabel = stringResource(if (isSubscribed) Res.string.subscribed else Res.string.subscribe)
     val radioLabel = stringResource(Res.string.radio)
     val shuffleLabel = stringResource(Res.string.shuffle)
+    val showRadio = Settings.shared.showRadioActions
     val textStyle = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
@@ -1149,6 +1150,8 @@ private fun ArtistActionRow(
                             showSubscribe = showSubscribe,
                         )
                     }
+                // A hidden radio button leaves its width and gap to the separation, so Play stays at the trailing edge.
+                val separation = if (showRadio) widths.separation else widths.separation + widths.radioWidth + widths.spacing
                 if (isPlaceholder) {
                     Row(
                         Modifier.loadingShimmer().clearAndSetSemantics {},
@@ -1156,9 +1159,11 @@ private fun ArtistActionRow(
                     ) {
                         if (showSubscribe) {
                             ArtistPlaceholderBlock(Modifier.width(widths.subscribeWidth).height(rowHeight), CircleShape)
-                            Spacer(Modifier.width(widths.separation))
+                            Spacer(Modifier.width(separation))
                         }
-                        ArtistPlaceholderBlock(Modifier.width(widths.radioWidth).height(rowHeight), MaterialTheme.shapes.small)
+                        if (showRadio) {
+                            ArtistPlaceholderBlock(Modifier.width(widths.radioWidth).height(rowHeight), MaterialTheme.shapes.small)
+                        }
                         ArtistPlaceholderBlock(Modifier.width(widths.shuffleWidth).height(rowHeight), MaterialTheme.shapes.small)
                         ArtistPlaceholderBlock(Modifier.width(widths.playWidth).height(rowHeight), MaterialTheme.shapes.small)
                     }
@@ -1203,18 +1208,19 @@ private fun ArtistActionRow(
                         }
                         if (showSubscribe) {
                             customItem(
-                                buttonGroupContent = { Spacer(Modifier.width(widths.separation)) },
+                                buttonGroupContent = { Spacer(Modifier.width(separation)) },
                                 menuContent = {},
                             )
                         }
                         listOf(radioLabel, shuffleLabel).forEachIndexed { index, label ->
+                            if (index == 0 && !showRadio) return@forEachIndexed
                             val onClick = if (index == 0) onMixClick else onShuffleClick
                             val showLabel = index == 0 && widths.labelRadio
                             customItem(
                                 buttonGroupContent = {
                                     val interactionSource = remember { MutableInteractionSource() }
                                     val shapes =
-                                        if (index == 0) {
+                                        if (index == 0 || !showRadio) {
                                             ButtonGroupDefaults.connectedLeadingButtonShapes()
                                         } else {
                                             ButtonGroupDefaults.connectedMiddleButtonShapes()

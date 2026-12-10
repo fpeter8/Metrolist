@@ -820,9 +820,15 @@ internal class AndroidQueueCoordinator(
     private fun canBootstrapRecommendations(): Boolean =
         recommendationLockedSessionId != queueSessionId &&
             radioSeedLockedSessionId != queueSessionId &&
-            shouldBootstrapQueueRecommendations(isFiniteQueue, Settings.shared.autoLoadMore, playlistPage?.hasMore == true)
+            shouldBootstrapQueueRecommendations(
+                isFiniteQueue,
+                isExplicitRadioQueue,
+                Settings.shared.autoLoadMore,
+                playlistPage?.hasMore == true,
+            )
 
     fun selectQueueChip(chipId: String) {
+        if (!Settings.shared.showRadioActions) return
         if (AndroidDeviceConnect.manager.remote.isFollowing || AndroidListenTogetherManager.isGuestPlaybackLocked) return
         val chip = queueChipsState.value.firstOrNull { it.id == chipId } ?: return
         if (chip.isSelected) return

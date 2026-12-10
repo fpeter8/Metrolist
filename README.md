@@ -12,6 +12,7 @@
 > - `fork-no-discord`: switch off the Discord integration: hide its settings page and never start it, and drop the Discord sign-in callback handler on Android and Linux.
 > - `fork-no-recaps`: switch off recaps: hide Metrolist Wrapped's Statistics button and Home card, and YouTube's recap shelf on Home.
 > - `fork-integrations-off`: turn the Last.fm scrobbling and Listen Together switches off by default, so every integration starts off.
+> - `fork-no-unchosen-music`: turn **Add similar songs automatically** off by default so nothing is added to a queue unasked (no autoplay, no radio after a lone song, voice plays the top match or an artist's own songs), play only the selected Android Auto search result by default, and hide every Start radio, artist Radio/Mix, Surprise, queue mix chip and desktop Suggested tracks action behind a new **Radio and mixes** setting, also off by default.
 
 <div style="display: flex; gap: 1rem;">
   <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" height="200" />

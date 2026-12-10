@@ -94,6 +94,7 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.isAvailableOffline
 import com.metrolist.shared.settings.LibraryFilterType
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.HomeLoadingPlaceholder
@@ -256,8 +257,10 @@ fun HomeScreen(
             },
             onItemClick = onHomeItemClick,
             onSpeedDialItemClick = { item ->
-                if (item is SongItem) {
+                if (item is SongItem && Settings.shared.autoLoadMore) {
                     playerConnection?.startRadio(item)
+                } else if (item is SongItem) {
+                    playSong(item, playerConnection, scope)
                 } else {
                     onHomeItemClick(item)
                 }

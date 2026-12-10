@@ -8,6 +8,7 @@ import com.metrolist.shared.cast.CastDevice
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.playlistOccurrenceIdentity
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.playback.PlaybackController
 import com.metrolist.shared.ui.playback.PlaybackListState
 import com.metrolist.shared.ui.playback.PlaybackUiState
@@ -122,12 +123,14 @@ class DesktopPlaybackController(
         PlayerState.playTrack(song, queue.ifEmpty { listOf(song) }, songsOnly = songsOnly)
     }
 
-    // A lone song starts its radio like Start radio; podcast episodes and local files have none.
+    // A lone song starts its radio like Start radio; podcast episodes and local files have none, and without autoLoadMore it plays alone.
     private fun startsLoneRadio(
         song: SongItem,
         queue: List<SongItem>,
         songsOnly: Boolean,
-    ): Boolean = queue.isEmpty() && !songsOnly && !song.isPodcast && !song.isLocal && !song.id.startsWith("local_")
+    ): Boolean =
+        Settings.shared.autoLoadMore && queue.isEmpty() && !songsOnly && !song.isPodcast && !song.isLocal &&
+            !song.id.startsWith("local_")
 
     override fun playAtGeneration(
         expectedGeneration: Long,

@@ -510,6 +510,10 @@
     <string name="auto_load_more">Add similar songs automatically</string>
     <!-- Translators: Supporting text beneath the auto load more option in the settings. -->
     <string name="auto_load_more_desc">Automatically add similar songs to radio and mix queues when they near the end</string>
+    <!-- Translators: Option label in the queue settings that shows or hides every action that starts a radio or mix. -->
+    <string name="show_radio_actions">Radio and mixes</string>
+    <!-- Translators: Supporting text beneath the radio and mixes option in the settings. -->
+    <string name="show_radio_actions_desc">Show actions that start a radio or mix</string>
     <string name="classic_recommendations">Classic recommendations</string>
     <string name="classic_recommendations_desc">Build Quick picks from your own listening history and play your personal YouTube up next in order, like Metrolist 13</string>
     <string name="classic_recommendations_desc_desktop">Play your personal YouTube up next in order, like Metrolist 13</string>

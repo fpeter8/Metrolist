@@ -341,6 +341,12 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 checked = settings.autoLoadMore,
             ) { settings.autoLoadMore = it }
             switch(
+                id = "showRadioActions",
+                title = stringResource(Res.string.show_radio_actions),
+                description = stringResource(Res.string.show_radio_actions_desc),
+                checked = settings.showRadioActions,
+            ) { settings.showRadioActions = it }
+            switch(
                 id = "classicRecommendations",
                 title = stringResource(Res.string.classic_recommendations),
                 description =

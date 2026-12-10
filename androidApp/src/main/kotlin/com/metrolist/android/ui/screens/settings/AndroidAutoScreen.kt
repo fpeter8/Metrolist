@@ -38,6 +38,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.metrolist.android.playback.MusicService
+import com.metrolist.android.playback.automotiveSongPlaybackMode
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.android_auto_choose_pinned_playlists
@@ -243,8 +244,11 @@ fun AndroidAutoScreen(onNavigateBack: () -> Unit) {
                     listChooserSettingsItem(
                         title = stringResource(Res.string.android_auto_song_playback_mode),
                         description = stringResource(Res.string.android_auto_song_playback_mode_desc),
-                        options = AutomotiveSongPlaybackMode.entries,
-                        selectedOption = Settings.shared.androidAutoSongPlaybackMode,
+                        options =
+                            AutomotiveSongPlaybackMode.entries.filter {
+                                it != AutomotiveSongPlaybackMode.RADIO || Settings.shared.showRadioActions
+                            },
+                        selectedOption = automotiveSongPlaybackMode(),
                         optionToString = { mode ->
                             when (mode) {
                                 AutomotiveSongPlaybackMode.QUEUE -> stringResource(Res.string.android_auto_play_queue)

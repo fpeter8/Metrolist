@@ -17,6 +17,7 @@ import com.metrolist.shared.generated.resources.suggest_to_host
 import com.metrolist.shared.generated.resources.tempo_and_pitch
 import com.metrolist.shared.generated.resources.view_album
 import com.metrolist.shared.generated.resources.view_podcast
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -33,7 +34,7 @@ fun songPrimaryActions(
     playbackEnabled: Boolean = true,
 ): List<PlayerMenuAction> =
     listOfNotNull(
-        onStartRadio?.takeUnless { isGuest }?.let {
+        onStartRadio?.takeUnless { isGuest || !Settings.shared.showRadioActions }?.let {
             action(MetrolistIcons.Outlined.Sensors, stringResource(Res.string.start_radio), onDismiss, it).copy(enabled = playbackEnabled)
         },
         onAddToPlaylist?.let {

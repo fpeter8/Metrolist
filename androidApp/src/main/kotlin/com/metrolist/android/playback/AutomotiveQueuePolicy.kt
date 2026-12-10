@@ -14,6 +14,7 @@ import com.metrolist.shared.playback.PlaybackFailureCategory
 import com.metrolist.shared.playback.PlaybackFailureClassifier
 import com.metrolist.shared.playback.QueuePlaybackRequest
 import com.metrolist.shared.settings.AutomotiveSongPlaybackMode
+import com.metrolist.shared.settings.Settings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
@@ -159,6 +160,11 @@ internal suspend fun resolveAutomotiveSearchSongQueue(
     }
     return library.resolveSongQueue(item)
 }
+
+// RADIO is an explicit radio starter, so it is hidden with the other radio actions and a stored RADIO plays the selected song only.
+internal fun automotiveSongPlaybackMode(): AutomotiveSongPlaybackMode =
+    Settings.shared.androidAutoSongPlaybackMode.takeUnless { it == AutomotiveSongPlaybackMode.RADIO && !Settings.shared.showRadioActions }
+        ?: AutomotiveSongPlaybackMode.SINGLE_SONG
 
 internal data class AutomotivePlaybackIntent(
     val selectedSongOnly: Boolean,

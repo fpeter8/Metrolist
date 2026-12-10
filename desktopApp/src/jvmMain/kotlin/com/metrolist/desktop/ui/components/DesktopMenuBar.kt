@@ -349,14 +349,16 @@ fun FrameWindowScope.DesktopMenuBar(
                 },
                 enabled = isTrackActive,
             )
-            Item(
-                text = stringResource(Res.string.menu_create_station),
-                icon = menuIcon(sensorsPainter),
-                onClick = {
-                    currentTrack?.let { PlayerState.startRadio(it) }
-                },
-                enabled = isTrackActive,
-            )
+            if (Settings.shared.showRadioActions) {
+                Item(
+                    text = stringResource(Res.string.menu_create_station),
+                    icon = menuIcon(sensorsPainter),
+                    onClick = {
+                        currentTrack?.let { PlayerState.startRadio(it) }
+                    },
+                    enabled = isTrackActive,
+                )
+            }
             Separator()
             Item(
                 text = stringResource(Res.string.menu_show_artist_in_library),

@@ -154,7 +154,8 @@ fun SpeedDialGrid(
     val haptics = rememberMetrolistHaptics()
     val enabledItems = items.filter(isItemEnabled)
     val showSurprise =
-        showSurprise && enabledItems.isNotEmpty() && shouldShowSpeedDialSurprise(items.size, surprisePinned)
+        showSurprise && Settings.shared.showRadioActions && enabledItems.isNotEmpty() &&
+            shouldShowSpeedDialSurprise(items.size, surprisePinned)
     val contentCount = items.size + if (showSurprise) 1 else 0
     val gridItemSize = Settings.shared.gridItemSize
     val itemGap = GridTileSpacing
